@@ -3,7 +3,7 @@ const {projects, koFi} = window.oddHours
 const support = $('#support')
 const pointer = $('#pointer')
 const collection = $('#collection')
-const mobile = matchMedia('(max-width:760px), (max-aspect-ratio:9/10)')
+const mobile = matchMedia('(max-width:1024px), (max-aspect-ratio:9/10), (max-width:1366px) and (pointer:coarse)')
 const reduce = matchMedia('(prefers-reduced-motion:reduce)')
 const pad = number=>String(number).padStart(2,'0')
 const detail = $('#project')
@@ -32,17 +32,22 @@ function card(project){
   const link = node('a','card')
   link.href='#'+project.id
   link.setAttribute('aria-label',project.name)
-  link.append(cover(project))
+  const arrow = pointer.cloneNode(true)
+  arrow.removeAttribute('id')
+  link.append(cover(project),arrow)
   link.draggable=false
   return link
 }
 const cards = projects.map(card)
-$('.stack').append(...cards)
+const stack = $('.stack')
+stack.append(...cards)
 $('#total').textContent=$('#length').textContent=pad(projects.length)
 $('.switch').hidden=projects.length<2
 
 function select(i, movement=0){
   index = mod(i)
+  // Animate browsing, but snap into place when switching between the list and the deck.
+  stack.classList.toggle('browsing',Boolean(movement))
   cards.forEach((el,n)=>{
     const before=el.dataset.slot
     const relative=mod(n-index)
@@ -84,8 +89,8 @@ window.addEventListener('wheel',e=>{
   }
 },{passive:true})
 let y0
-$('.stack').addEventListener('touchstart',e=>y0=e.touches[0].clientY,{passive:true})
-$('.stack').addEventListener('touchend',e=>{
+stack.addEventListener('touchstart',e=>y0=e.touches[0].clientY,{passive:true})
+stack.addEventListener('touchend',e=>{
   const d=y0-e.changedTouches[0].clientY
   if(!mobile.matches && Math.abs(d)>40)step(Math.sign(d))
 },{passive:true})
@@ -297,8 +302,16 @@ function showProject(project){
   $('#next-project').hidden=projects.length<2
   $('#next-project').href='#'+projects[mod(index+1)].id
 }
+// On the scrolling list, the header leads to the introduction. Back returns to the card.
+let viaHeader=false
+document.querySelectorAll('header a[href="#home"]').forEach(link=>{
+  link.addEventListener('click',e=>{
+    viaHeader=!detail.hidden && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey
+  })
+})
 function route(initial=false){
-  const fromDetail=!detail.hidden
+  const restoreCard=!detail.hidden && !(viaHeader && mobile.matches)
+  viaHeader=false
   const slug = location.hash.slice(1)
   if(slug==='about')history.replaceState(history.state,'','#home')
   const project = projects.find(p=>p.id===slug)
@@ -322,9 +335,9 @@ function route(initial=false){
   select(index)
   window.scrollTo(0,0)
   if(!initial){
-    const target=project ? $('#project-heading') : fromDetail ? cards[index] : $('.nav-projects')
+    const target=project ? $('#project-heading') : restoreCard ? cards[index] : $('.nav-projects')
     target.focus({preventScroll:true})
-    if(!project && fromDetail && mobile.matches)target.scrollIntoView({block:"nearest"})
+    if(!project && restoreCard && mobile.matches)target.scrollIntoView({block:"nearest"})
   }
 }
 addEventListener('hashchange',()=>route())

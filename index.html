@@ -42,9 +42,9 @@
   </header>
   <main>
     <div id="collection">
-      <section class="intro" aria-label="Welcome">
-        <h1>Hey, I’m Justin.</h1>
-        <p>Odd Hours is where I share the games, music, and other things I make in my spare time. It’s how I switch off. I hope you find something here you enjoy.</p>
+      <section class="intro" aria-labelledby="intro-heading">
+        <h1 id="intro-heading" class="sr-only">Odd Hours</h1>
+        <p>I make games, music, and other things in my spare time. It’s how I switch off. I hope something here helps you do the same.</p>
       </section>
       <section class="selector" aria-label="Browse projects">
         <div class="switch">
@@ -99,6 +99,6 @@
       <span class="sr-only" id="copied" role="status"></span>
     </div>
   </dialog>
-  <div id="pointer" aria-hidden="true"><svg><use href="#link-arrow"/></svg></div>
+  <div id="pointer" class="card-arrow" aria-hidden="true"><svg><use href="#link-arrow"/></svg></div>
 </body>
 </html>
