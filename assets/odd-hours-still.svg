@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -14 1248 286" role="img" aria-labelledby="title" fill="#0a0a09">
+  <title id="title">Odd Hours</title>
+  <defs>
+    <filter id="rim" x="-8%" y="-10%" width="116%" height="120%">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="3.8" result="edge"/>
+      <feFlood flood-color="white"/>
+      <feComposite in2="edge" operator="in"/>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <g id="night"/>
+  <style>
+    #night:target ~ #words, #night:target ~ #runner { fill:#fff }
+    #night:target ~ #runner > g[stroke] { fill:#0a0a09; filter:url(#rim) }
+  </style>
+  <!-- The capitals, bells, hands and shoes share one drawing space.
+       The inside edges of D and H follow the running silhouette. -->
+  <g id="words" fill-rule="evenodd">
+    <g transform="translate(40 44) skewX(-12)">
+      <path d="M0 80C0 32 22 13 63 10C101 7 115 25 115 59V101C115 145 96 163 53 172C15 180 0 163 0 132ZM43 76V123Q43 139 56 136C68 133 72 126 72 111V60Q72 43 59 45C47 46 43 56 43 76Z"/>
+      <path d="M115 9L176 5C211 3 230 18 230 55V80C230 119 215 141 174 147L121 157V29ZM163 42V112L170 111Q189 108 189 83V61Q189 38 169 41Z"/>
+      <path d="M230 4L289 1Q345 -1 345 48V72C345 106 330 128 291 133L236 140V23ZM277 37V101L284 100Q303 97 303 75V58Q303 35 284 36Z"/>
+    </g>
+    <g transform="translate(695 44) skewX(-12)">
+      <path d="M-4 1L42 2V49L68 50V3L109 4V140L68 135V85L42 84V130L0 124V19Z"/>
+      <path d="M115 55C115 18 134 1 171 4C208 6 225 24 225 61V97C225 138 205 151 168 147Q115 142 115 90ZM157 55V94Q157 112 170 113Q183 114 183 96V57Q183 39 170 38Q157 37 157 55Z"/>
+      <path d="M231 8L273 11V104Q273 121 285 123Q299 125 299 107V12L341 14V111C341 151 325 165 283 158Q231 151 231 104Z"/>
+      <path d="M347 14L403 17C438 19 458 34 458 68Q458 101 433 113L463 176L415 170L393 116H390V170L348 162V36ZM390 53V87L397 88Q416 90 416 72Q416 54 397 53Z"/>
+      <path d="M540 25L534 65Q514 55 501 56Q491 56 491 64C491 82 544 89 544 135Q544 194 490 183L466 177L455 136L490 145Q502 148 502 137C502 118 451 108 451 63Q451 16 500 19Z" transform="translate(15 0)"/>
+    </g>
+  </g>
+  <g id="runner" transform="translate(24 0)">
+    <!-- Fast ink marks on the ground -->
+    <path d="M372 230Q397 220 464 223L444 229ZM397 241Q428 235 478 236L460 241Z"/>
+    <path id="shadow" d="M440 256Q527 247 666 254Q614 265 440 260Z"/>
+    <g stroke="#0a0a09" stroke-linecap="round" stroke-linejoin="round">
+      <!-- The back sneaker turns down below the curved baseline of ODD. -->
+      <g transform="translate(-5 2) rotate(-2 472 170)">
+        <g id="back-leg">
+          <path d="M477 166Q435 226 377 184" fill="none" stroke-width="19"/>
+          <path d="M392 188Q379 169 360 173C342 176 346 187 329 195C300 209 307 237 329 238C358 239 360 212 380 209Q390 204 392 188Z" stroke-width="6"/>
+          <path d="M382 184Q358 161 344 192C308 203 307 234 330 231Q346 230 354 210L377 201Z" fill="white" stroke-width="5"/>
+          <path d="M370 177C368 184 365 191 357 196Q346 203 344 213Q333 203 325 207L341 192Q347 173 370 177Z" stroke-width="4"/>
+          <path d="M350 190L361 194M345 196L354 200" stroke="white" stroke-width="4"/>
+          <path d="M378 170Q364 176 365 194Q365 205 378 205Q383 186 395 181Q390 169 378 170Z" stroke-width="6" fill="white"/>
+        </g>
+      </g>
+      <g transform="translate(-4 4) rotate(-3 622 210)">
+        <g id="front-leg">
+          <path d="M502 169Q564 152 592 210" fill="none" stroke-width="20"/>
+          <path d="M567 210C581 186 600 186 611 190L640 183C652 181 665 185 669 199Q672 213 655 220L602 237Q583 242 574 228Z" stroke-width="6"/>
+          <path d="M569 207Q580 185 601 191L628 184Q656 175 664 197L581 226Z" fill="white" stroke-width="6"/>
+          <path d="M579 209Q588 192 606 193L624 188C633 191 635 197 635 204L587 220Z" stroke-width="4"/>
+          <path d="M610 198L604 189M620 195L614 186M583 221L661 195" stroke="white" stroke-width="4"/>
+          <path d="M570 191C581 183 598 181 605 191Q589 193 578 214C566 216 558 201 570 191Z" stroke-width="6" fill="white"/>
+          <path d="M615 219L621 216M629 214L635 211M643 209L649 206" stroke="white" stroke-width="3.6"/>
+        </g>
+      </g>
+      <g id="upper">
+        <path d="M557 132Q603 156 619 104" stroke-width="16" fill="none"/>
+        <g transform="translate(5 0)">
+          <g id="fist" stroke-width="6" fill="white">
+            <path d="M596 112Q612 102 628 119C622 134 594 126 596 112Z"/>
+            <path d="M601 111C588 106 585 86 595 83C595 74 602 66 612 67C623 57 637 66 636 77C647 83 643 96 636 102C629 116 614 119 601 111Z"/>
+            <path d="M596 83Q603 80 610 89Q615 95 610 101M611 89Q614 80 625 77M619 96Q622 89 632 87" stroke-width="4.5" fill="none"/>
+          </g>
+
+        </g>
+        <!-- Wind-up key and handle -->
+        <g stroke-width="6.5" fill="white">
+          <path d="M441 98L415 89C416 74 406 68 398 74Q391 79 397 91C381 100 397 113 410 100L434 111Z"/>
+          <path d="M469 49Q476 12 512 12Q548 12 552 50L539 50Q533 25 511 25Q488 25 482 52Z"/>
+          <path d="M505 49V37L521 37V49Z"/>
+        </g>
+        <g id="bells" stroke-width="6">
+          <path d="M456 40L445 23M553 36L568 23" stroke-width="10"/>
+          <circle cx="443" cy="21" r="6"/><circle cx="569" cy="21" r="6"/>
+          <path d="M425 73C417 42 457 10 485 39Q447 54 425 73ZM532 37C559 10 596 39 593 67Q564 46 532 37Z"/>
+          <path d="M434 56Q442 40 458 37M570 37Q581 43 583 52" fill="none" stroke="white" stroke-width="5"/>
+        </g>
+
+        <!-- Deep clock case with a white dial -->
+        <path d="M421 126C421 80 465 41 512 41C554 41 583 70 583 110C583 155 544 194 495 194C451 194 421 169 421 126Z" stroke-width="5"/>
+        <ellipse cx="512" cy="118" rx="67" ry="65" transform="rotate(-35 512 118)" fill="white" stroke-width="5"/>
+        <path d="M516 59L515 65M453 120L459 120M502 171L501 177" fill="none" stroke-width="6"/>
+        <path d="M434 106Q440 81 464 66" stroke="white" stroke-width="5" fill="none"/>
+
+        <g id="faces">
+          <g id="sleepy">
+            <!-- Heavy-lidded eyes, a button nose and a lopsided grin -->
+            <g id="eyes" stroke-width="4.6">
+              <path d="M478 107C476 69 506 63 511 102C516 135 482 143 478 107ZM519 101C517 68 544 61 549 97C552 126 523 132 519 101Z" fill="white"/>
+              <path d="M480 106L511 102M520 101L549 97" fill="none"/>
+              <path d="M493 106L507 104C511 130 490 133 493 106ZM532 101L545 99C548 121 531 125 532 101Z" stroke="none"/>
+            </g>
+            <path d="M539 129C541 121 561 117 563 124C565 132 538 141 539 129Z" stroke-width="3"/>
+            <path d="M550 124L554 123" stroke="white" stroke-width="3.5"/>
+            <path d="M484 141C499 149 526 145 538 138C527 163 501 173 484 141Z" stroke-width="4"/>
+            <path d="M500 155Q512 147 523 152Q512 163 500 155Z" stroke="none" fill="white"/>
+            <path d="M479 145Q479 138 488 137" stroke-width="5" fill="none"/>
+          </g>
+
+          <!-- One eye up, one eye down, tongue out -->
+          <g id="raspberry" opacity="0" stroke-width="5.4">
+            <path d="M472 104C470 65 515 62 513 105C511 140 473 135 472 104ZM521 108C519 77 554 77 555 107C556 134 523 139 521 108Z" fill="white"/>
+            <ellipse cx="486" cy="89" rx="8" ry="11" stroke="none"/>
+            <ellipse cx="539" cy="119" rx="8" ry="11" stroke="none"/>
+            <path d="M478 139Q513 149 548 132Q512 176 478 139Z"/>
+            <path d="M519 145C516 168 489 165 486 153Q485 149 492 144Z" fill="white"/>
+            <path d="M501 154L504 145" stroke-width="4"/>
+          </g>
+
+          <!-- Dizzy -->
+          <g id="dizzy" opacity="0" fill="none" stroke-width="6">
+            <path d="M510 117C501 137 465 130 470 101C475 71 517 78 512 104C510 118 485 122 483 106C481 93 498 92 498 103"/>
+            <path d="M558 86C539 66 514 87 524 109C536 134 570 115 558 95C552 85 532 92 537 102Q541 110 547 103"/>
+            <path d="M488 146L500 139L511 151L525 136L537 144" stroke-width="8"/>
+          </g>
+
+          <!-- Smitten -->
+          <g id="hearts" opacity="0" stroke-width="3">
+            <path d="M496 126C480 114 461 100 472 86C478 78 488 81 493 89C499 75 516 78 516 92Q516 106 496 126Z"/>
+            <path d="M544 120C529 109 514 94 524 82C530 75 538 76 542 85C549 71 562 77 562 89Q561 103 544 120Z"/>
+            <path d="M486 135Q515 138 543 126C539 162 505 175 486 135Z"/>
+            <path d="M501 152Q507 143 519 148Q528 142 531 147Q520 162 501 152Z" fill="white" stroke="none"/>
+          </g>
+
+          <!-- Cartoon knockout -->
+          <g id="knockout" opacity="0">
+            <path d="M477 91L503 117M478 118L504 88M525 87L552 110M527 114L549 84" stroke-width="10" fill="none"/>
+            <path d="M480 142Q511 124 545 128Q555 129 546 142C529 162 504 165 481 153Q474 150 480 142Z" stroke-width="6" fill="white"/>
+            <path d="M492 137L498 158M510 132L515 157M531 130L532 151" stroke-width="4.3"/>
+          </g>
+        </g>
+
+        <!-- Near arm and folded glove -->
+        <g transform="translate(-3 -11)">
+          <g id="arm">
+            <path d="M446 155Q422 113 387 142" stroke-width="15" fill="none"/>
+            <g stroke-width="6" fill="white">
+              <path d="M384 124C400 126 410 142 402 149Q380 154 374 133Q374 127 384 124Z"/>
+              <path d="M380 134C365 126 347 145 354 155Q350 167 364 169C371 179 387 174 391 163C406 160 403 141 380 134Z"/>
+              <path d="M364 168L369 159M354 155L359 151M391 163Q378 161 382 150" stroke-width="4.5" fill="none"/>
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+    <path id="streaks" d="M360 47Q382 39 413 39L409 44ZM372 57Q390 51 408 51L404 56Z"/>
+  </g>
+</svg>

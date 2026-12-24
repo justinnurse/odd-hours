@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no, interactive-widget=resizes-content">
+<meta name="theme-color" content="#2a2118"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="format-detection" content="telephone=no">
+<title>Unfit for Purpose</title>
+<meta name="description" content="Grab some junk. Find out what it was for. A party game for up to sixteen people.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M16 2c9 0 14 6 14 15s-5 13-14 13S2 26 2 17 7 2 16 2z' fill='%23e2492f'/><ellipse cx='11' cy='15' rx='3.4' ry='4.4' fill='%23f6ecd8'/><ellipse cx='21' cy='15' rx='3.4' ry='4.4' fill='%23f6ecd8'/><circle cx='12' cy='16' r='1.9' fill='%232a2118'/><circle cx='20' cy='16' r='1.9' fill='%232a2118'/><path d='M12 23q4 3 8 0' stroke='%232a2118' stroke-width='1.8' fill='none' stroke-linecap='round'/></svg>">
+<style>html,body{overscroll-behavior:none;background:#2a2118;height:100%;margin:0;overflow:hidden}#stage{touch-action:none;width:100%;height:100dvh;display:block;position:fixed;inset:0}</style>
+<style>@font-face{font-family:Boot;font-weight:900;src:url(data:font/woff2;base64,d09GMgABAAAAAAUUAA8AAAAACWgAAAS5AAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGhYbgygcKgZgP1NUQVRaAFwRCAqHSIVcATYCJAM0CxwABCAFgSoHIBtZBwAuCmxj6eAJD5BqI2jojfZVihBzBBGySc1uEqCUnIn7u2iHxlWzBzvJWNDpjEZE2G8kT9yMG9uLSouiTV0UjwmWZ3P9GvSb9Avgv2W+nLsNXU6/NrZ94hQcE6NEx5x61h4W2Wva5jlECjAv0QAx22wwl7+GqZ5ai3oKAiQAgCIIaQQBYkpRC23VJjUX6EwaziABHSzAP+PHmjiaRgJqgAKCEkg5lAghQnkdC3zIv6RIA6tk3oQaM79j7My3yPy0+LC/fLYvu8ripl1yol9iAIdFAAgJiHCJBLMvAjiEEAdiLCnCQMwG0SLUGkSD0A2OiB4jGLLAKWBQLIpiMAipaoZ3pVyGclizblpv7e1mFQ5cLnsN2KOPoPcyT588hZCLWveKyQArFGN2UOf/YhBt0cs4OvaEa/MOxTAIQoQBcmGASujcUQwMBJg7FsOACDJ+FpQAyYkSkIMiCKCSlVEABAGJzSrAoKjkAkAAUKhuFyJa2sWzEFVcVYzeoMBCgZkJPgSSQIL24cy3L72/Pj6Qp32FZJIVEDwABYAcIDHIIgAAFgAQFEElQvZRyFEEzWWty5YkrkAWVyaPtXxy3SujmgTLXo2rX5e554qPJpsNfa5E2vc6XdN9MU9Ls5+Ulc5FSW2vC5X1vhyrG6NauXDEuNu5Wre8D71JEjSzWtPEmz6EWK1sn0qMesNVYZ9kvncr345GP6U3bkHNa0ze/M7IP0+cxSr7bOyGK4mAZa/29wsTIpvvzUFLqj803Bksd9mLhT5mm1e9ZfLmVyL9uM/rdTLVR159vDwfgg/2fi25ocawy48mbyxQLJRR9CaRkHq8ha3L7lNJsCCxK95K130h+a32+xQUdXgwxKeazIKiuFwomh6+O9l4/2O8mrabFO0X43P6XPN6UUFobKNhlmGf+f71pub6C/2vThsH1heVc3NqeWRMsf+kInjrnNCcYPOkmV6N56WEgPCRadW8Bbj2eIe+EmX4CDaz73/yM8MeO/HYsoKPFaTDI7+MvVLi9frEIz2CWz1+Ze3Ub+i+92p+b0F6ImkJPB/xSieZmLI6j+sSZWrCmRx3KB+38ejCsVAYD73x6IIJIOneddy1sZMlPv3ngfd6huF7XVOfDnx81ZM3BkuJeRUVhNnFEFeRJyVAd25b5W5Q50TTRxpdrRZ+W+Gn2y562RhhXlIB1lsxyyNfjb2zBHyI3DpMvrqj8K43ch7M/mi2WqzlnF/RljlYtYgHBggUsvS/sHafu/Zu7pM5ns/iXS52TqN0p41VbaS9UyTgxWxHttLlDIuU6GSvvIM+tfL1N7JHtaJK97Gb1/qfWP8+z8rvHxnurrb6X6aOPfjQabW4pTA9hrQMAJb+iABS6PuL9X580KyNfotM+CLAO217FwIAX3Qf8YWc/7d024JKQIACIPDNe9xnCDz1YQgggNfajELs186do4pthrHuZZjbTQd3iap+rW7de731MM3tFAzdDpqpBwTwVOo0YK0LGYAiYlMoWcDmEIjJwhYS8rFjYkqxs5JQBZET0+CxXMS0IRskaJgQgEKjACwIGGCYjgQLOs4gGnEKHDzpkKFBBAqBJBi6FRu1ZLOev0RCEQAyVZiHAAAAAA==)format("woff2")}#boot{z-index:100;-webkit-user-select:none;user-select:none;font-size:clamp(14px,1.25vw,20px);position:fixed;inset:0;overflow:hidden}#boot>i{background:repeating-linear-gradient(90deg,#6e1f14 0 1.1em,#b43722 2.3em,#d8452c 3.2em,#a22f1d 4.6em,#6e1f14 5.4em);width:54%;transition:translate .34s cubic-bezier(.55,0,.35,1);position:absolute;top:-3%;bottom:-3%;box-shadow:0 0 2em #000a}#boot>i:first-of-type{border-radius:0 0 3em;left:0}#boot>i:nth-of-type(2){border-radius:0 0 0 3em;right:0}#boot.up{pointer-events:none}#boot.up>i:first-of-type{translate:-106%}#boot.up>i:nth-of-type(2){translate:106%}#boot.up>div{opacity:0;translate:0 -2em}#boot>div{text-align:center;color:#f6ecd8;place-content:center;justify-items:center;padding:1.5em;transition:opacity .2s,translate .3s;display:grid;position:absolute;inset:0}#boot h1{letter-spacing:-.01em;text-shadow:0 .018em #d9b98a,0 .036em #c08a50,0 .054em #a86f38,0 .072em #8a5527,0 .14em .12em #2a0a04b0;margin:0;font:900 clamp(3.1rem,min(15.5vw,19vh),9rem)/.92 Boot,system-ui,sans-serif}#boot h1 span{display:block}#boot p{text-shadow:0 .08em .2em #4a1008;max-width:24em;min-height:3em;margin:1.5em 0 0;font:650 1.1em/1.4 system-ui,sans-serif}#boot svg{width:5.6em;margin-bottom:.5em;display:block;overflow:visible}#boot .look{animation:3.4s infinite look}#boot .lid{transform-box:fill-box;transform-origin:50% 0;animation:3.4s infinite lid;scale:1 0}#boot button{color:#2a2118;cursor:pointer;background:#f0ac22;border:0;border-radius:.4em;min-height:48px;margin-top:.9em;padding:0 1.5em;font:750 1em/1 system-ui,sans-serif;box-shadow:0 .28em #8f5b07}#boot button:active{translate:0 .2em;box-shadow:0 .08em #8f5b07}#boot button:focus-visible{outline-offset:3px;outline:3px solid #f6ecd8}@keyframes look{0%,24%{transform:translate(-3.5px,1px)}30%,58%{transform:translate(3.5px,1px)}64%,88%{transform:translateY(-2px)}to{transform:translate(-3.5px,1px)}}@keyframes lid{0%,58%,66%,to{scale:1 0}62%{scale:1}}@media (prefers-reduced-motion:reduce){#boot *{transition:none;animation:none!important}}</style>
+  <script type="module" crossorigin src="./assets/index-D4705l40.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/models-BAomDVPI.js">
+  <link rel="modulepreload" crossorigin href="./assets/scenery-BHrEpnX1.js">
+  <link rel="modulepreload" crossorigin href="./assets/junk-D3dzJmnK.js">
+  <link rel="modulepreload" crossorigin href="./assets/reactor-CkonXjSk.js">
+  <link rel="modulepreload" crossorigin href="./assets/rand-DTO-KghM.js">
+  <link rel="modulepreload" crossorigin href="./assets/tells-CgszcetH.js">
+  <link rel="modulepreload" crossorigin href="./assets/bat-DorTKt1a.js">
+  <link rel="modulepreload" crossorigin href="./assets/models-Gb8_QONL.js">
+  <link rel="modulepreload" crossorigin href="./assets/pictures-B0vhjV6T.js">
+  <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-P3Pd_6ND.js">
+  <link rel="modulepreload" crossorigin href="./assets/names-DTrPUexu.js">
+  <link rel="modulepreload" crossorigin href="./assets/profile-iBFerF54.js">
+  <link rel="modulepreload" crossorigin href="./assets/bodies-Dz4s_ReZ.js">
+  <link rel="modulepreload" crossorigin href="./assets/voices-CBmDe3V4.js">
+  <link rel="modulepreload" crossorigin href="./assets/preload-helper-R788qrqa.js">
+  <link rel="modulepreload" crossorigin href="./assets/audio-kj5Ds-WG.js">
+  <link rel="modulepreload" crossorigin href="./assets/kit-0M5TQ0sO.js">
+  <link rel="modulepreload" crossorigin href="./assets/cast-CqspWp-a.js">
+  <link rel="modulepreload" crossorigin href="./assets/input-CiS7rNvT.js">
+  <link rel="modulepreload" crossorigin href="./assets/runner-DCHxNQQK.js">
+  <link rel="modulepreload" crossorigin href="./assets/plan-BCWPCfQ9.js">
+  <link rel="modulepreload" crossorigin href="./assets/contraption-CrDInAll.js">
+  <link rel="modulepreload" crossorigin href="./assets/config-CmuLT17D.js">
+  <link rel="modulepreload" crossorigin href="./assets/deal-UJBeKf7A.js">
+  <link rel="modulepreload" crossorigin href="./assets/bots-yN5SrSzQ.js">
+  <link rel="modulepreload" crossorigin href="./assets/net-DwcM05Ps.js">
+  <link rel="modulepreload" crossorigin href="./assets/worn-A71fZ1Nb.js">
+  <link rel="modulepreload" crossorigin href="./assets/sim-D7T_CkgL.js">
+  <link rel="modulepreload" crossorigin href="./assets/fly-o8T1klwh.js">
+  <link rel="modulepreload" crossorigin href="./assets/cord-BEtUWb2l.js">
+  <link rel="modulepreload" crossorigin href="./assets/items-DjdF8c10.js">
+  <link rel="modulepreload" crossorigin href="./assets/plan-C8z5XG-Z.js">
+  <link rel="modulepreload" crossorigin href="./assets/games-DYSvz5e5.js">
+  <link rel="modulepreload" crossorigin href="./assets/me-OQzNRxNf.js">
+  <link rel="modulepreload" crossorigin href="./assets/booth-BlVvK8bS.js">
+  <link rel="modulepreload" crossorigin href="./assets/when-CeeFkKLx.js">
+  <link rel="stylesheet" crossorigin href="./assets/kit-BrYoFKRu.css">
+  <link rel="stylesheet" crossorigin href="./assets/index-CDac2toR.css">
+  <link rel="stylesheet" crossorigin href="./assets/how-ELgwhw9o.css">
+</head>
+<body><canvas id="stage"></canvas><div id="ui"></div>
+<div id="boot"><i></i><i></i><div><svg viewBox="0 0 80 42" aria-hidden="true"><circle cx="20" cy="21" r="18" fill="#f6ecd8" stroke="#2a2118" stroke-width="3"/><circle cx="60" cy="21" r="18" fill="#f6ecd8" stroke="#2a2118" stroke-width="3"/><g class="look" fill="#2a2118"><circle cx="20" cy="23" r="9"/><circle cx="60" cy="23" r="9"/><g fill="#fff"><circle cx="23" cy="19" r="3"/><circle cx="63" cy="19" r="3"/></g></g><g fill="#7a2416"><circle class="lid" cx="20" cy="21" r="19.5"/><circle class="lid" cx="60" cy="21" r="19.5"/></g></svg><h1><span>Unfit for</span><span>purpose</span></h1><p role="status">Finding the junk</p></div></div>
+<script>
+// The curtain above goes up when the game's own does (it loses .shut). If the game never gets that far, it says so
+(()=>{const boot=document.getElementById('boot'),ui=document.getElementById('ui'),p=boot.querySelector('p');let done=false;
+const say=(t)=>{if(!done)p.textContent=t},timers=[[6000,'Still finding it. There is a lot of junk'],[16000,'Slow connection today. It is on its way'],[45000,'This is taking far too long']].map(([ms,t])=>setTimeout(()=>{say(t);if(ms>40000)again()},ms));
+function again(){if(done||boot.querySelector('button'))return;const b=document.createElement('button');b.type='button';b.textContent='Try again';b.onclick=()=>location.reload();p.after(b)}
+function broke(){if(done||ui.querySelector('.curtain'))return;timers.forEach(clearTimeout);say(navigator.onLine?'It would not start. An up to date browser usually helps.':'You seem to be offline.');again()}
+addEventListener('error',broke,true);addEventListener('unhandledrejection',broke);
+const eye=new MutationObserver(()=>{const c=ui.querySelector('.curtain');if(!c||c.classList.contains('shut'))return;done=true;eye.disconnect();timers.forEach(clearTimeout);removeEventListener('error',broke,true);removeEventListener('unhandledrejection',broke);boot.classList.add('up');setTimeout(()=>boot.remove(),600)});
+eye.observe(ui,{childList:true,subtree:true,attributes:true,attributeFilter:['class']})})();
+</script>
+<noscript style="color:#f6ecd8">This is a game, and games need JavaScript.</noscript></body>
+</html>

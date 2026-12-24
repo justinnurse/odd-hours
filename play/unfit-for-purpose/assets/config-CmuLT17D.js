@@ -1,0 +1,1 @@
+var e={proto:1,server:null,near:null,maxPlayers:16,haul:4,thumbAid:1},t=()=>typeof location>`u`?`/`:new URL(`.`,location.href).href,n=n=>{let r=new URL(e.server??t());return!e.server&&e.near&&(r.hostname=e.near),`${r.href}?room=${encodeURIComponent(n)}`};export{t as n,n as r,e as t};

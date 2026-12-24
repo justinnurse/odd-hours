@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Odd Hours — Projects by Justin</title>
+  <meta name="description" content="Games, music, and other things I make in my spare time.">
+  <link rel="icon" href="assets/icon.svg">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/bricolage-grotesque.woff2">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="config.js"></script>
+  <script defer src="site.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <symbol id="link-arrow" viewBox="0 0 32 32">
+        <path d="M5 27 27 5M5 5H27V27" fill="none" stroke="currentColor" stroke-width="4.3"/>
+      </symbol>
+      <symbol id="arrow" viewBox="0 0 32 32">
+        <path d="M16 30V3M3 16 16 3 29 16" fill="none" stroke="currentColor" stroke-width="3.5"/>
+      </symbol>
+      <symbol id="heart" viewBox="0 0 32 32"><path fill="currentColor" d="M16 29C13 25 1 18 1 10A8 8 0 0 1 16 6A8 8 0 0 1 31 10C31 18 19 26 16 29Z"/></symbol>
+      <symbol id="expand" viewBox="0 0 24 24">
+        <path d="M4 9V4H9M15 4H20V9M20 15V20H15M9 20H4V15" fill="none" stroke="currentColor" stroke-width="2.4"/>
+      </symbol>
+      <symbol id="pause" viewBox="0 0 24 24"><path fill="currentColor" d="M5 4H10V20H5ZM14 4H19V20H14Z"/></symbol>
+      <symbol id="resume" viewBox="0 0 24 24"><path fill="currentColor" d="M6 3L21 12L6 21Z"/></symbol>
+    </defs>
+  </svg>
+  <header>
+    <a href="#home" class="home" aria-label="Odd Hours home">
+      <picture>
+        <source media="(prefers-reduced-motion: reduce)" srcset="assets/odd-hours-still.svg">
+        <img src="assets/odd-hours-clock.svg" alt="Odd Hours" width="1248" height="286">
+      </picture>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="#home" class="nav-projects">Projects<sup id="total"></sup></a>
+      <button class="donate" data-support>Donate <svg aria-hidden="true"><use href="#heart"/></svg></button>
+    </nav>
+  </header>
+  <main>
+    <div id="collection">
+      <section class="intro" aria-label="Welcome">
+        <h1>Hey, I’m Justin.</h1>
+        <p>Odd Hours is where I share the games, music, and other things I make in my spare time. It’s how I switch off. I hope you find something here you enjoy.</p>
+      </section>
+      <section class="selector" aria-label="Browse projects">
+        <div class="switch">
+          <button data-step="-1" aria-label="Previous project"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          <span class="count"><span id="position"></span><span class="slash">/</span><span id="length"></span></span>
+          <button data-step="1" aria-label="Next project"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        </div>
+        <div class="stack"></div>
+        <span id="picked" class="sr-only" aria-live="polite" aria-atomic="true"></span>
+      </section>
+    </div>
+    <section id="project" class="page" hidden aria-labelledby="project-heading">
+      <div class="project-media">
+        <figure id="feature" aria-live="polite"></figure>
+      </div>
+      <div class="details">
+        <h1 id="project-heading" tabindex="-1"></h1>
+        <p id="description"></p>
+        <div class="launch">
+          <a class="primary" id="play" target="_blank" rel="noopener"><span></span><svg aria-hidden="true"><use href="#link-arrow"/></svg></a>
+          <div class="meta">
+            <div><span id="genre"></span><span id="status"></span></div>
+            <span id="platform"></span>
+          </div>
+        </div>
+      </div>
+      <div class="media-foot">
+        <div class="media-controls">
+          <div id="stills" role="group" aria-label="Project previews"></div>
+          <button id="motion" class="round" aria-label="Pause preview"><svg aria-hidden="true"><use href="#pause"/></svg></button>
+          <button id="enlarge" class="round" aria-label="Expand preview"><svg aria-hidden="true"><use href="#expand"/></svg></button>
+        </div>
+        <a id="next-project">Next project <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </section>
+  </main>
+  <template id="art-unfit"><span class="game-title toy"><span>Unfit <i>for</i></span><span>Purpose</span></span></template>
+  <template id="art-band"><img class="game-title band-logo" src="assets/longshots-logo.webp" alt=""></template>
+  <template id="art-drift"><span class="game-title snow">Drift</span></template>
+  <dialog id="viewer" aria-label="Expanded preview">
+    <button class="close" aria-label="Close preview"><svg aria-hidden="true" viewBox="0 0 32 32"><path d="m4 4 24 24M4 28 28 4" stroke="currentColor" stroke-width="4"/></svg></button>
+  </dialog>
+  <dialog id="support" aria-labelledby="support-heading">
+    <button class="close" aria-label="Close"><svg viewBox="0 0 32 32"><path d="m4 4 24 24M4 28 28 4" stroke="currentColor" stroke-width="4"/></svg></button>
+    <svg class="big-heart" aria-hidden="true"><use href="#heart"/></svg>
+    <h2 id="support-heading">Support Odd Hours</h2>
+    <p>Donations help cover the tools and hosting I use to make and share my work.</p>
+    <a class="primary" id="kofi" target="_blank" rel="noopener noreferrer" hidden>Donate on Ko-fi <svg aria-hidden="true"><use href="#link-arrow"/></svg></a>
+    <div id="pending">
+      <p>I’m still setting up Ko-fi. In the meantime, sharing a project with a friend helps too.</p>
+      <button class="primary" id="share">Copy link <svg aria-hidden="true"><use href="#link-arrow"/></svg></button>
+      <span class="sr-only" id="copied" role="status"></span>
+    </div>
+  </dialog>
+  <div id="pointer" aria-hidden="true"><svg><use href="#link-arrow"/></svg></div>
+</body>
+</html>

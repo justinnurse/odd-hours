@@ -1,0 +1,356 @@
+const $ = query => document.querySelector(query)
+const {projects, koFi} = window.oddHours
+const support = $('#support')
+const pointer = $('#pointer')
+const collection = $('#collection')
+const mobile = matchMedia('(max-width:760px), (max-aspect-ratio:9/10)')
+const reduce = matchMedia('(prefers-reduced-motion:reduce)')
+const pad = number=>String(number).padStart(2,'0')
+const detail = $('#project')
+const labels = {active:'In development', finished:'Finished', experiment:'Experiment'}
+const mod = n => (n+projects.length)%projects.length
+let index = 0
+
+function node(tag, cls, text){
+  const element = document.createElement(tag)
+  if(cls) element.className = cls
+  if(text) element.textContent = text
+  return element
+}
+function cover(project){
+  const art = node('div','cover '+(project.artwork || ''))
+  const image = new Image()
+  image.className='picture'
+  image.src='assets/'+project.cover
+  image.alt=project.name+' cover'
+  art.append(image)
+  const template = document.getElementById('art-'+project.artwork)
+  if(template) art.append(template.content.cloneNode(true))
+  return art
+}
+function card(project){
+  const link = node('a','card')
+  link.href='#'+project.id
+  link.setAttribute('aria-label',project.name)
+  link.append(cover(project))
+  link.draggable=false
+  return link
+}
+const cards = projects.map(card)
+$('.stack').append(...cards)
+$('#total').textContent=$('#length').textContent=pad(projects.length)
+$('.switch').hidden=projects.length<2
+
+function select(i, movement=0){
+  index = mod(i)
+  cards.forEach((el,n)=>{
+    const before=el.dataset.slot
+    const relative=mod(n-index)
+    const after=relative===0?'front':relative===1?'below':relative===cards.length-1?'above':'away'
+    el.tabIndex=mobile.matches || after==='front' ? 0 : -1
+    el.inert=!mobile.matches && after==='away'
+    el.dataset.slot=after
+    el.style.zIndex=mobile.matches?'auto':after==='front'?3:before==='front'?2:1
+    // Fade a wrapping cover while it passes beneath the center one.
+    el.getAnimations().filter(a=>a.id==='wrap').forEach(a=>a.cancel())
+    if(movement && !reduce.matches && !mobile.matches &&
+       (before==='below' && after==='above' || before==='above' && after==='below')){
+      el.animate([{opacity:1},{opacity:0,offset:.2},{opacity:0,offset:.5},{opacity:1}],
+        {id:'wrap',duration:520,easing:'ease-out'})
+    }
+  })
+  $('#position').textContent=pad(index+1)
+  $('#picked').textContent=projects[index].name
+}
+function step(dir){
+  const following = cards.includes(document.activeElement)
+  select(index+dir,dir)
+  if(following) cards[index].focus({preventScroll:true})
+}
+mobile.addEventListener('change',()=>select(index))
+document.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>step(Number(b.dataset.step)))
+let until=0, distance=0, last=0
+window.addEventListener('wheel',e=>{
+  if(collection.hidden || support.open || mobile.matches || e.ctrlKey || document.body.scrollHeight>innerHeight+1)return
+  const now=performance.now()
+  if(now-last>140 || e.deltaY*distance<0) distance=0
+  last=now
+  if(now<until)return
+  distance += e.deltaY*(e.deltaMode===1?22:1)
+  if(Math.abs(distance)>28){
+    step(Math.sign(distance))
+    until=now+570
+    distance=0
+  }
+},{passive:true})
+let y0
+$('.stack').addEventListener('touchstart',e=>y0=e.touches[0].clientY,{passive:true})
+$('.stack').addEventListener('touchend',e=>{
+  const d=y0-e.changedTouches[0].clientY
+  if(!mobile.matches && Math.abs(d)>40)step(Math.sign(d))
+},{passive:true})
+document.addEventListener('keydown',e=>{
+  if(support.open || expanded() || e.ctrlKey || e.metaKey || e.altKey)return
+  if(e.key==='Escape' && collection.hidden){location.hash='home';return}
+  if(collection.hidden || mobile.matches)return
+  const dir = {ArrowUp:-1, ArrowLeft:-1, ArrowDown:1, ArrowRight:1}[e.key]
+  if(dir){
+    e.preventDefault()
+    if(!e.repeat){
+      step(dir)
+      cards[index].focus({preventScroll:true})
+    }
+  }
+  if(e.key==='Enter' && document.activeElement===document.body)location.hash=projects[index].id
+})
+
+document.querySelectorAll('.card').forEach(link=>{
+  link.addEventListener('pointermove',e=>{
+    if(e.pointerType==='touch' || support.open)return
+    pointer.style.transform='translate('+e.clientX+'px,'+e.clientY+'px)'
+    pointer.classList.add('visible')
+  })
+  link.addEventListener('pointerleave',()=>pointer.classList.remove('visible'))
+})
+
+const feature = $('#feature')
+const viewer = $('#viewer')
+const motion = $('#motion')
+let paused=reduce.matches, animation=null
+const expanded=()=>viewer.open
+
+// Three depths of windblown snow, drawn only while the scene is visible.
+function snowfall(canvas){
+  const ctx=canvas.getContext('2d')
+  const particles=Array.from({length:390},(_,i)=>{
+    const z = i<255 ? .45 : i<365 ? .85 : 1.6
+    return {x:Math.random(),y:Math.random(),z,
+      phase:Math.random()*Math.PI*2,r:(.3+Math.random()*.85)*z,
+      speed:(18+Math.random()*42)*z}
+  })
+  let frame, last=0, time=0
+  function draw(now){
+    const dt=last?Math.min(.06,(now-last)/1000):0
+    time+=dt
+    last=now
+    const w=canvas.clientWidth,h=canvas.clientHeight
+    if(w!==canvas.width || h!==canvas.height){
+      canvas.width=w
+      canvas.height=h
+    }
+    ctx.clearRect(0,0,w,h)
+    const wind=56+24*Math.sin(time*.83)+18*Math.sin(1.6*time)
+    ctx.lineCap='round'
+    ctx.strokeStyle='#e2f4ff'
+    for(const p of particles){
+      const vx=-(wind+Math.sin(time+p.phase)*24)*p.z
+      const vy=p.speed+9*Math.sin(time*1.4+p.phase)
+      p.x=(p.x+dt*vx/(w+12)+1)%1
+      p.y=(p.y+dt*vy/(h+12)+1)%1
+      const x=p.x*(w+12)-6,y=p.y*(h+12)-6
+      ctx.globalAlpha=(.19+.11*Math.sin(time+p.phase))*Math.min(p.z+0.4,1.35)
+      ctx.lineWidth=p.r*1.55
+      ctx.beginPath()
+      ctx.moveTo(x,y)
+      ctx.lineTo(x+vx*.028,y+vy*.028)
+      ctx.stroke()
+    }
+    frame=requestAnimationFrame(draw)
+  }
+  return {
+    start(){cancelAnimationFrame(frame);last=0;frame=requestAnimationFrame(draw)},
+    stop(){cancelAnimationFrame(frame)}
+  }
+}
+function togglePreview(play){
+  motion.setAttribute('aria-label',play?'Pause preview':'Resume preview')
+  motion.title=motion.getAttribute('aria-label')
+  motion.querySelector('use').setAttribute('href',play?'#pause':'#resume')
+}
+function stopPreview(){
+  animation?.stop()
+  animation=null
+  feature.replaceChildren()
+}
+function updatePlayback(){
+  if(!animation)return
+  const play=!paused && !document.hidden && !support.open
+  togglePreview(play)
+  if(play)animation.start()
+  else animation.stop()
+}
+document.addEventListener('visibilitychange',updatePlayback)
+reduce.addEventListener('change',()=>{
+  paused=reduce.matches
+  updatePlayback()
+})
+motion.onclick=()=>{
+  paused=!paused
+  updatePlayback()
+}
+function preview(item){
+  stopPreview()
+  feature.setAttribute('aria-label',item.alt)
+  const picture=new Image()
+  picture.src='assets/'+item.image
+  picture.alt=item.alt
+  feature.append(picture)
+  if(item.video){
+    const video=node('video')
+    video.muted=true
+    video.defaultMuted=true
+    video.playsInline=true
+    video.loop=true
+    video.preload='none'
+    video.setAttribute('aria-hidden','true')
+    video.onplaying=()=>video.classList.add('playing')
+    video.onerror=()=>{
+      if(!video.isConnected)return
+      motion.hidden=true
+      video.remove()
+      animation=null
+    }
+    video.src=item.video
+    feature.append(video)
+    animation={
+      start:()=>video.play().catch(err=>{
+        if(!video.isConnected || err.name==='AbortError')return
+        paused=true
+        togglePreview(false)
+      }),
+      stop:()=>video.pause()
+    }
+  }else if(item.snow){
+    const flakes=node('canvas')
+    flakes.setAttribute('aria-hidden','true')
+    feature.append(flakes)
+    animation=snowfall(flakes)
+  }
+  motion.hidden=!animation
+  updatePlayback()
+}
+
+function renderPreviews(project){
+  const items=[...(project.previews||[])]
+  if(!items.some(p=>p.image===project.cover))items.push({image:project.cover,alt:project.name+' cover'})
+  const thumbs=items.map((item,i)=>{
+    const button=node('button')
+    button.setAttribute('aria-label',item.alt)
+    const thumb=new Image()
+    thumb.alt=''
+    thumb.src='assets/'+item.image
+    button.append(thumb)
+    if(item.video || item.snow)button.classList.add('moving')
+    button.onclick=()=>{
+      if(button.getAttribute('aria-pressed')==='true')return
+      preview(item)
+      thumbs.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))
+    }
+    return button
+  })
+  $('#stills').replaceChildren(...thumbs)
+  $('#stills').hidden=thumbs.length===1
+  thumbs[0].click()
+}
+
+// Keep the same media and playback position when opening the uncropped view.
+const controls=$('.media-controls')
+function moveMedia(parent,element){
+  if(parent.moveBefore)parent.moveBefore(element,null)
+  else parent.append(element)
+}
+function closeViewer(){
+  moveMedia($('.project-media'),feature)
+  $('.media-foot').prepend(controls)
+  $('#enlarge').hidden=false
+  viewer.close()
+  updatePlayback()
+}
+$('#enlarge').onclick=()=>{
+  $('#enlarge').hidden=true
+  moveMedia(viewer,feature)
+  viewer.append(controls)
+  viewer.showModal()
+  updatePlayback()
+}
+$('#viewer .close').onclick=closeViewer
+viewer.oncancel=e=>{ e.preventDefault();closeViewer() }
+viewer.onclick=e=>{if(e.target===viewer)closeViewer()}
+
+function showProject(project){
+  index=projects.indexOf(project)
+  const heading=$('#project-heading')
+  const title=document.getElementById('art-'+project.artwork)
+  heading.setAttribute('aria-label',project.name)
+  heading.replaceChildren(title ? title.content.cloneNode(true) : project.name)
+  detail.dataset.artwork=project.artwork || ''
+  $('#description').textContent=project.description
+  $('#genre').textContent=project.type
+  $('#status').textContent=labels[project.status] || project.status || ''
+  $('#status').dataset.state=project.status || ''
+  $('#platform').textContent=(project.url ? project.platform : project.pending) || ''
+  $('#play').hidden=!project.url
+  $('#play span').textContent=project.action || 'View'
+  if(project.url)$('#play').href=project.url
+  else $('#play').removeAttribute('href')
+  renderPreviews(project)
+  $('#next-project').hidden=projects.length<2
+  $('#next-project').href='#'+projects[mod(index+1)].id
+}
+function route(initial=false){
+  const fromDetail=!detail.hidden
+  const slug = location.hash.slice(1)
+  if(slug==='about')history.replaceState(history.state,'','#home')
+  const project = projects.find(p=>p.id===slug)
+  if(expanded())closeViewer()
+  if(!project)stopPreview()
+  document.body.classList.toggle('immersive',Boolean(project))
+  const variant=project?'#night':''
+  const logo=$('.home img')
+  if(logo.getAttribute('src')!=='assets/odd-hours-clock.svg'+variant){
+    $('.home source').srcset='assets/odd-hours-still.svg'+variant
+    logo.src='assets/odd-hours-clock.svg'+variant
+  }
+  collection.hidden=Boolean(project)
+  detail.hidden=!project
+  pointer.classList.remove('visible')
+  if(support.open) support.close()
+  if(project) $('.nav-projects').removeAttribute('aria-current')
+  else $('.nav-projects').setAttribute('aria-current','page')
+  document.title=(project?.name || 'Projects')+' — Odd Hours'
+  if(project)showProject(project)
+  select(index)
+  window.scrollTo(0,0)
+  if(!initial){
+    const target=project ? $('#project-heading') : fromDetail ? cards[index] : $('.nav-projects')
+    target.focus({preventScroll:true})
+    if(!project && fromDetail && mobile.matches)target.scrollIntoView({block:"nearest"})
+  }
+}
+addEventListener('hashchange',()=>route())
+route(true)
+
+if(/^https:\/\/ko-fi\.com\/[a-z0-9_-]+\/?$/i.test(koFi)){
+  $('#pending').hidden=true
+  $('#kofi').href=koFi
+  $('#kofi').hidden=false
+}
+document.querySelectorAll('[data-support]').forEach(button=>button.onclick=()=>{support.showModal();updatePlayback()})
+support.onclose=updatePlayback
+$('#support .close').onclick=()=>support.close()
+support.onclick=e=>{
+  const rect=support.getBoundingClientRect()
+  if(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom)support.close()
+}
+$('#share').onclick=async ()=>{
+  const link=new URL(location.href)
+  if(!location.hash)link.hash='home'
+  try{
+    await navigator.clipboard.writeText(link.href)
+    $('#share').firstChild.data='Copied! '
+    $('#copied').textContent='Link copied'
+    setTimeout(()=>{$('#share').firstChild.data='Copy link ';$('#copied').textContent=''},2000)
+  }catch{
+    window.prompt('Copy this link',link.href)
+  }
+}
