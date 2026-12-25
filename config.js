@@ -1,6 +1,6 @@
-// Add your public Ko-fi page and Drift's browser link when they're ready.
+// Add Drift's browser link when it's ready.
 window.oddHours = {
-  koFi: '',
+  koFi: 'https://ko-fi.com/madeatoddhours',
   // Projects appear in this order. Status options are 'active', 'finished' and 'experiment'.
   projects: [
     {
