@@ -1,14 +1,13 @@
 window.oddHours = {
   koFi: 'https://ko-fi.com/madeatoddhours',
-  // Projects appear in this order.
   // Status can be 'active', 'finished', 'experiment' or a custom label like '20% complete'.
   projects: [
     {
       id:'unfit-for-purpose', name:'Unfit for Purpose',
       type:'Party game', status:'50% complete',
       cover:'unfit.jpg', artwork:'unfit',
-      action:'Play', url:'play/unfit-for-purpose/index.html', platform:'Browser · Solo or with friends',
-      description:'Grab four pieces of junk off a conveyor belt. Only then do you find out what you’re supposed to build. Put your invention to the test against friends or a bunch of bots.',
+      action:'Play', url:'play/unfit-for-purpose/index.html', platform:'Browser & mobile · Solo only for now',
+      description:'Grab four pieces of junk off a conveyor belt. Only then do you find out what you’re supposed to build. Put your invention to the test against a bunch of bots.',
       previews:[
         {image:'birdman.webp', video:'play/unfit-for-purpose/how/birdman.mp4', alt:'An umbrella-powered glider over the water'},
         {image:'derby.webp', video:'play/unfit-for-purpose/how/derby.mp4', alt:'A dinosaur lines up a swing with a homemade bat'},
@@ -19,7 +18,7 @@ window.oddHours = {
       id:'the-long-shots', name:'The Long Shots',
       type:'Rhythm game', status:'20% complete',
       cover:'longshots.webp', artwork:'band',
-      action:'Play', url:'play/the-long-shots/index.html', platform:'Browser · Keyboard',
+      action:'Play', url:'play/the-long-shots/index.html', platform:'Browser only',
       description:'Play a garage band’s first show at prom, with June behind the camera. Hit the right chords to keep your bandmates in color. Miss a few and watch them fade back into pencil sketches.',
       previews:[
         {image:'on-stage.jpg',video:'assets/prom.mp4',alt:'The band on stage under the disco ball'},
