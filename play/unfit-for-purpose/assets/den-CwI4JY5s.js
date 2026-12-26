@@ -1,0 +1,1 @@
+export{n as Den}from"./den-I91SnGCK.js";

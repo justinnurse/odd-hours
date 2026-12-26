@@ -1,1 +1,0 @@
-import"./village-DO7rhITw.js";import"./models-BAomDVPI.js";import"./kit-0M5TQ0sO.js";var e=()=>{let e=[],t=t=>(e.push(t),t);return t.empty=()=>{for(let t of e.splice(0))try{typeof t==`function`?t():t?.dispose?.()}catch(e){console.error(e)}},t};export{e as t};

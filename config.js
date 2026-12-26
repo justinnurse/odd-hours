@@ -32,14 +32,20 @@ window.oddHours = {
     },
     {
       id:'unfit-for-purpose', name:'Unfit for Purpose',
-      type:'Party game', status:'50% complete',
+      type:'Party game', status:'70% complete',
       cover:'unfit.jpg', artwork:'unfit',
-      action:'Play', url:'play/unfit-for-purpose/index.html', platform:'Browser & mobile · Solo only for now',
-      description:'Grab four pieces of junk off a conveyor belt. Only then do you find out what you’re supposed to build. Put your invention to the test against a bunch of bots.',
+      coverPreview:false, // Keeps the cover out of the row of previews.
+      action:'Play', url:'play/unfit-for-purpose/index.html', platform:'Browser & mobile · Solo or with friends',
+      description:'You show up to the village games with a banana, a grand piano and a fainting goat. Nobody’s told you what they’re for. Luckily, your friends didn’t come prepared either.',
       previews:[
-        {image:'birdman.webp', video:'play/unfit-for-purpose/how/birdman.mp4', alt:'An umbrella-powered glider over the water'},
-        {image:'derby.webp', video:'play/unfit-for-purpose/how/derby.mp4', alt:'A dinosaur lines up a swing with a homemade bat'},
-        {image:'dunk.webp', video:'play/unfit-for-purpose/how/dunk.mp4', alt:'A very precarious spring over a cup of tea'}
+        {image:'unfit-video.jpg',video:'assets/unfit.mp4',alt:'Grabbing junk, building something with it, and finding out what it was for'},
+        {image:'unfit-build.jpg',alt:'Building an aircraft from an ironing board, a door, a plunger and a fruit bat'},
+        {image:'unfit-pier.jpg',alt:'Gliding off the pier on an ironing board with two umbrellas'},
+        {image:'unfit-derby.jpg',alt:'Swinging a bat made from a spring and a bowling ball'},
+        {image:'unfit-dunk.jpg',alt:'Dunking a biscuit head first into a giant cup of tea'},
+        {image:'unfit-maze.jpg',alt:'Creeping through a hedge maze at night with a goose around the corner'},
+        {image:'unfit-bedtime.jpg',alt:'Holding up a bed while a hippo falls asleep on it'},
+        {image:'unfit-parade.jpg',alt:'A marching band of hens leading the winner’s parade'}
       ]
     }
   ]

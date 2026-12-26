@@ -127,6 +127,15 @@
   ],
   "unfit-for-purpose": [
     {
+      "date": "2026-12-26",
+      "notes": [
+        "Play online with friends: host a room, then share the link or the four-letter code.",
+        "Rooms start with 3 rounds and surprise games. The host can guarantee a favorite.",
+        "A new opening curtain, and picture tabs in the shop and on the character page.",
+        "Your trophies now have their own page."
+      ]
+    },
+    {
       "date": "2026-12-23",
       "notes": [
         "Items change at half time in every game.",
@@ -136,7 +145,7 @@
         "New game, Take a seat: build a chair, then six animals sit on it.",
         "All 60 items have descriptions.",
         "Name tags and item labels keep out of each other’s way.",
-        "Small fixes to labels, signs and the hall of fame.",
+        "Small fixes to labels and signs.",
         "New front page."
       ]
     }

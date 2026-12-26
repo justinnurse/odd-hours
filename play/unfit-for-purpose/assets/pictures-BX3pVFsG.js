@@ -1,0 +1,1 @@
+import{n as e,t}from"./junk-D3dzJmnK.js";import"./models-DnQ8LXni.js";var n=()=>`./`,r=(r,{broken:i=!1}={})=>e[r]?`${n()}models/junk/pics/${i?t[r]??r:r}.webp`:``;export{r as t};
