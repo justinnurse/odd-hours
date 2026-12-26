@@ -328,11 +328,22 @@ function showProject(project){
   $('#description').textContent=project.description
   $('#status').textContent=labels[project.status] || project.status || ''
   $('#status').dataset.state=project.status || ''
-  $('#platform').textContent=[project.type,project.url ? project.platform : project.pending].filter(Boolean).join(' · ')
-  $('#play').hidden=!project.url
-  $('#play span').textContent=project.action || 'View'
-  if(project.url)$('#play').href=project.url
-  else $('#play').removeAttribute('href')
+  $('#platform').textContent=[project.type,project.platform].filter(Boolean).join(' · ')
+  // Without a link the button stays, greyed out, and says why.
+  const elsewhere=project.computerOnly && window.handheld
+  const url=!elsewhere && project.url
+  const play=$('#play')
+  play.hidden=!project.url && !project.pending
+  $('#play span').textContent=!project.url ? project.pending : elsewhere ? 'Play on a computer' : project.action || 'View'
+  if(url){
+    play.href=url
+    play.removeAttribute('role')
+    play.removeAttribute('aria-disabled')
+  }else{
+    play.removeAttribute('href')
+    play.setAttribute('role','link')
+    play.setAttribute('aria-disabled','true')
+  }
   renderPreviews(project)
   offerUpdates()
   $('#next-project').hidden=projects.length<2

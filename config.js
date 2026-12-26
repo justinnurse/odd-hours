@@ -7,7 +7,7 @@ window.oddHours = {
       type:'Survival game', status:'Finishing touches',
       cover:'drift-cover.jpg', artwork:'drift',
       coverPreview:false, // Keeps the cover out of the row of previews.
-      action:'Play', url:'play/drift/index.html', platform:'Browser only',
+      action:'Play', url:'play/drift/index.html', platform:'Computer only', computerOnly:true, // Phones and tablets can't open it.
       description:'You wake up in the middle of the night, in the middle of the forest, cold and alone. Home is out there somewhere. You just have to find it before the sun comes up.',
       previews:[
         {image:'drift-video.jpg',video:'assets/drift.mp4',alt:'Walking through a snowy forest at night with a lantern'},
@@ -22,7 +22,7 @@ window.oddHours = {
       id:'the-long-shots', name:'The Long Shots',
       type:'Rhythm game', status:'20% complete',
       cover:'longshots.webp', artwork:'band',
-      action:'Play', url:'play/the-long-shots/index.html', platform:'Browser only',
+      pending:'Coming soon', platform:'Computer only', computerOnly:true, // Not ready to play. Add action and url when it is.
       description:'Play a garage band’s first show at prom, with June behind the camera. Hit the right chords to keep your bandmates in color. Miss a few and watch them fade back into pencil sketches.',
       previews:[
         {image:'on-stage.jpg',video:'assets/prom.mp4',alt:'The band on stage under the disco ball'},
