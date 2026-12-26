@@ -31,7 +31,7 @@ window.oddHours = {
       type:'Survival game', status:'active',
       cover:'drift.jpg', artwork:'drift',
       action:'Play', url:'play/drift/index.html', platform:'Browser',
-      description:'You wake up in the snow at four in the morning. You have 24 minutes to get home before sunrise. Follow the roads, search empty cabins for something warm, and keep moving. Even when you stop to check the map, the clock keeps ticking.',
+      description:'You wake up in the middle of the night, in the middle of the forest, cold and alone. You don’t remember leaving the house. Snow is covering your tracks, and every road looks the same. Home is out there somewhere. You just have to find it before the sun comes up.',
       previews:[
         {image:'drift.jpg',snow:true,alt:'Snow blowing through the forest at night'},
         {image:'in-the-snow.jpg',alt:'Waking up among the pines'},
