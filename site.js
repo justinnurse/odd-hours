@@ -1,6 +1,8 @@
 const $ = query => document.querySelector(query)
 const {projects, koFi} = window.oddHours
 const support = $('#support')
+const updates = $('#updates')
+const modal = () => support.open || updates.open
 const pointer = $('#pointer')
 const collection = $('#collection')
 const mobile = matchMedia('(max-width:1024px), (max-aspect-ratio:9/10), (max-width:1366px) and (pointer:coarse)')
@@ -95,7 +97,7 @@ stack.addEventListener('touchend',e=>{
   if(!mobile.matches && Math.abs(d)>40)step(Math.sign(d))
 },{passive:true})
 document.addEventListener('keydown',e=>{
-  if(support.open || expanded() || e.ctrlKey || e.metaKey || e.altKey)return
+  if(modal() || expanded() || e.ctrlKey || e.metaKey || e.altKey)return
   if(e.key==='Escape' && collection.hidden){location.hash='home';return}
   if(collection.hidden || mobile.matches)return
   const dir = {ArrowUp:-1, ArrowLeft:-1, ArrowDown:1, ArrowRight:1}[e.key]
@@ -179,7 +181,7 @@ function stopPreview(){
 }
 function updatePlayback(){
   if(!animation)return
-  const play=!paused && !document.hidden && !support.open
+  const play=!paused && !document.hidden && !modal()
   togglePreview(play)
   if(play)animation.start()
   else animation.stop()
@@ -237,7 +239,7 @@ function preview(item){
 
 function renderPreviews(project){
   const items=[...(project.previews||[])]
-  if(!items.some(p=>p.image===project.cover))items.push({image:project.cover,alt:project.name+' cover'})
+  if(project.coverPreview!==false && !items.some(p=>p.image===project.cover))items.push({image:project.cover,alt:project.name+' cover'})
   const thumbs=items.map((item,i)=>{
     const button=node('button')
     button.setAttribute('aria-label',item.alt)
@@ -282,6 +284,40 @@ $('#viewer .close').onclick=closeViewer
 viewer.oncancel=e=>{ e.preventDefault();closeViewer() }
 viewer.onclick=e=>{if(e.target===viewer)closeViewer()}
 
+// Notes live in assets/updates.json, newest first. The link stays hidden for a project without any.
+let notes={}
+const day=date=>{
+  const [year,month,number]=date.split('-').map(Number)
+  const options={month:'short',day:'numeric'}
+  if(year!==new Date().getFullYear())options.year='numeric'
+  return new Date(year,month-1,number).toLocaleDateString('en-US',options)
+}
+function offerUpdates(){
+  $('#show-updates').hidden=!notes[projects[index].id]?.length
+}
+fetch('assets/updates.json').then(r=>r.ok?r.json():{}).then(found=>{
+  notes=found
+  offerUpdates()
+}).catch(()=>{})
+$('#show-updates').onclick=()=>{
+  const project=projects[index]
+  $('#updates-heading').textContent=project.name+' updates'
+  $('#log').replaceChildren(...notes[project.id].map(entry=>{
+    const group=node('section')
+    const date=node('h3')
+    const time=node('time','',day(entry.date))
+    time.dateTime=entry.date
+    date.append(time)
+    const list=node('ul')
+    list.append(...entry.notes.map(text=>node('li','',text)))
+    group.append(date,list)
+    return group
+  }))
+  updates.showModal()
+  $('#log').scrollTop=0
+  updatePlayback()
+}
+
 function showProject(project){
   index=projects.indexOf(project)
   const heading=$('#project-heading')
@@ -290,15 +326,15 @@ function showProject(project){
   heading.replaceChildren(title ? title.content.cloneNode(true) : project.name)
   detail.dataset.artwork=project.artwork || ''
   $('#description').textContent=project.description
-  $('#genre').textContent=project.type
   $('#status').textContent=labels[project.status] || project.status || ''
   $('#status').dataset.state=project.status || ''
-  $('#platform').textContent=(project.url ? project.platform : project.pending) || ''
+  $('#platform').textContent=[project.type,project.url ? project.platform : project.pending].filter(Boolean).join(' · ')
   $('#play').hidden=!project.url
   $('#play span').textContent=project.action || 'View'
   if(project.url)$('#play').href=project.url
   else $('#play').removeAttribute('href')
   renderPreviews(project)
+  offerUpdates()
   $('#next-project').hidden=projects.length<2
   $('#next-project').href='#'+projects[mod(index+1)].id
 }
@@ -328,6 +364,7 @@ function route(initial=false){
   detail.hidden=!project
   pointer.classList.remove('visible')
   if(support.open) support.close()
+  if(updates.open) updates.close()
   if(project) $('.nav-projects').removeAttribute('aria-current')
   else $('.nav-projects').setAttribute('aria-current','page')
   document.title=(project?.name || 'Projects')+' — Odd Hours'
@@ -349,11 +386,13 @@ if(/^https:\/\/ko-fi\.com\/[a-z0-9_-]+\/?$/i.test(koFi)){
   $('#kofi').hidden=false
 }
 document.querySelectorAll('[data-support]').forEach(button=>button.onclick=()=>{support.showModal();updatePlayback()})
-support.onclose=updatePlayback
-$('#support .close').onclick=()=>support.close()
-support.onclick=e=>{
-  const rect=support.getBoundingClientRect()
-  if(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom)support.close()
+for(const dialog of [support,updates]){
+  dialog.onclose=updatePlayback
+  dialog.querySelector('.close').onclick=()=>dialog.close()
+  dialog.onclick=e=>{
+    const rect=dialog.getBoundingClientRect()
+    if(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom)dialog.close()
+  }
 }
 $('#share').onclick=async ()=>{
   const link=new URL(location.href)

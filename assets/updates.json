@@ -1,0 +1,135 @@
+{
+  "drift": [
+    {
+      "date": "2026-12-24",
+      "notes": [
+        "Drift now runs in the browser.",
+        "Wolves hunt in packs, and bears are truly dangerous."
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "notes": [
+        "Reworked the opening. The map is now your own sketch of where you’ve been.",
+        "Home is harder to find.",
+        "Snow and falls soak your clothes. Dry them by a fire or in shelter."
+      ]
+    },
+    {
+      "date": "2026-12-21",
+      "notes": [
+        "Added Drift, a winter survival game."
+      ]
+    }
+  ],
+  "the-long-shots": [
+    {
+      "date": "2026-12-24",
+      "notes": [
+        "Chapter 1 has a new script.",
+        "People talk over each other in the opening.",
+        "New voices for scenes 1 to 7, with one voice per person.",
+        "Slower pacing, calmer shaking, and captions for time and place.",
+        "Each mini game now starts with a page that explains it.",
+        "New menus and fuller songs."
+      ]
+    },
+    {
+      "date": "2026-12-06",
+      "notes": [
+        "Chapter 4, The Basement: 12 new panels and 59 voiced lines.",
+        "New mini game: One More Song."
+      ]
+    },
+    {
+      "date": "2026-12-05",
+      "notes": [
+        "New mini game, Sneaking Out: eight rooms, a creaky floor and a dad who investigates every noise.",
+        "The staring contest is now a showdown, with standoff music, a heartbeat and trash talk.",
+        "Painted album art for Gas Money."
+      ]
+    },
+    {
+      "date": "2026-12-04",
+      "notes": [
+        "Chapter 3, The Parents: painted panels and 65 voiced lines.",
+        "Chapter 2 is complete, with every line recorded.",
+        "New mini game: root beer pong, with wind and bounces.",
+        "Shows no longer stall the first time the camera cuts to the crowd."
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "notes": [
+        "Chapter 1 is voiced, and the comic plays itself.",
+        "The band moves around the stage during songs.",
+        "The band’s van is a 2003 Chevrolet Express in its old paint.",
+        "The festival’s side screens show the band live.",
+        "Crowd sounds fit the size of the room.",
+        "Prom is back over 60 frames a second."
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "notes": [
+        "Pick from ten venues, including a skate park, a rooftop, a record shop and a festival stage.",
+        "120 painted comic panels added to the story."
+      ]
+    },
+    {
+      "date": "2026-12-01",
+      "notes": [
+        "New song: All We Got.",
+        "Ten new song covers.",
+        "Cal’s face moves as he sings."
+      ]
+    },
+    {
+      "date": "2026-11-30",
+      "notes": [
+        "Nine more songs to play."
+      ]
+    },
+    {
+      "date": "2026-11-28",
+      "notes": [
+        "A crowd of 14 claps and cheers along with how you play."
+      ]
+    },
+    {
+      "date": "2026-11-27",
+      "notes": [
+        "Play as guitar, bass or drums.",
+        "Every instrument has its own notes at four difficulty levels."
+      ]
+    },
+    {
+      "date": "2026-11-26",
+      "notes": [
+        "Shows now take place in a 3D garage."
+      ]
+    },
+    {
+      "date": "2026-11-24",
+      "notes": [
+        "First playable version: the open mic at Bean There."
+      ]
+    }
+  ],
+  "unfit-for-purpose": [
+    {
+      "date": "2026-12-23",
+      "notes": [
+        "Items change at half time in every game.",
+        "Goose in the maze is finished.",
+        "Derby, Dunk and the Reading room are kinder to first-time players.",
+        "Off the pier: longer flights, less waiting and a more forgiving start.",
+        "New game, Take a seat: build a chair, then six animals sit on it.",
+        "All 60 items have descriptions.",
+        "Name tags and item labels keep out of each other’s way.",
+        "Small fixes to labels, signs and the hall of fame.",
+        "New front page."
+      ]
+    }
+  ]
+}

@@ -1,10 +1,11 @@
 window.oddHours = {
   koFi: 'https://ko-fi.com/madeatoddhours',
-  // Projects appear in this order. Status options are 'active', 'finished' and 'experiment'.
+  // Projects appear in this order.
+  // Status can be 'active', 'finished', 'experiment' or a custom label like '20% complete'.
   projects: [
     {
       id:'unfit-for-purpose', name:'Unfit for Purpose',
-      type:'Party game', status:'active',
+      type:'Party game', status:'50% complete',
       cover:'unfit.jpg', artwork:'unfit',
       action:'Play', url:'play/unfit-for-purpose/index.html', platform:'Browser · Solo or with friends',
       description:'Grab four pieces of junk off a conveyor belt. Only then do you find out what you’re supposed to build. Put your invention to the test against friends or a bunch of bots.',
@@ -16,7 +17,7 @@ window.oddHours = {
     },
     {
       id:'the-long-shots', name:'The Long Shots',
-      type:'Rhythm game', status:'active',
+      type:'Rhythm game', status:'20% complete',
       cover:'longshots.webp', artwork:'band',
       action:'Play', url:'play/the-long-shots/index.html', platform:'Browser · Keyboard',
       description:'Play a garage band’s first show at prom, with June behind the camera. Hit the right chords to keep your bandmates in color. Miss a few and watch them fade back into pencil sketches.',
@@ -28,15 +29,18 @@ window.oddHours = {
     },
     {
       id:'drift', name:'Drift',
-      type:'Survival game', status:'active',
+      type:'Survival game', status:'Finishing touches',
       cover:'drift.jpg', artwork:'drift',
-      action:'Play', url:'play/drift/index.html', platform:'Browser',
-      description:'You wake up in the middle of the night, in the middle of the forest, cold and alone. You don’t remember leaving the house. Snow is covering your tracks, and every road looks the same. Home is out there somewhere. You just have to find it before the sun comes up.',
+      coverPreview:false, // Keeps the cover out of the row of previews.
+      action:'Play', url:'play/drift/index.html', platform:'Browser only',
+      description:'You wake up in the middle of the night, in the middle of the forest, cold and alone. Home is out there somewhere. You just have to find it before the sun comes up.',
       previews:[
-        {image:'drift.jpg',snow:true,alt:'Snow blowing through the forest at night'},
-        {image:'in-the-snow.jpg',alt:'Waking up among the pines'},
-        {image:'cabin.jpg',alt:'A light in the cabin window'},
-        {image:'lodge.jpg',alt:'Inside the lodge by the fire'}
+        {image:'drift-video.jpg',video:'assets/drift.mp4',alt:'Walking through a snowy forest at night with a lantern'},
+        {image:'drift-wolves.jpg',alt:'Wolves circling at the edge of the lantern light'},
+        {image:'drift-campfire.jpg',alt:'Warming up by a campfire beside an orange tent'},
+        {image:'drift-log-cabin.jpg',alt:'Coming up to a snowed-in log cabin'},
+        {image:'drift-farmhouse.jpg',alt:'Searching an empty farmhouse by lantern light'},
+        {image:'drift-blizzard.jpg',alt:'Walking into a blizzard'}
       ]
     }
   ]
