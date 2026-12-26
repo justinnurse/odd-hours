@@ -1,6 +1,15 @@
 {
   "drift": [
     {
+      "date": "2026-12-25",
+      "notes": [
+        "The title screen now shows a scene from the game's own world, with live snow and mist.",
+        "The browser version has twenty hand-planned valleys, with one picked each night.",
+        "Bears, wolves and prey have new bodies and new ways of moving.",
+        "Supplies turn up often but in small amounts, and knives and hatchets wear out and break."
+      ]
+    },
+    {
       "date": "2026-12-24",
       "notes": [
         "Drift now runs in the browser.",
