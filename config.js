@@ -1,4 +1,3 @@
-// Add Drift's browser link when it's ready.
 window.oddHours = {
   koFi: 'https://ko-fi.com/madeatoddhours',
   // Projects appear in this order. Status options are 'active', 'finished' and 'experiment'.
@@ -31,7 +30,7 @@ window.oddHours = {
       id:'drift', name:'Drift',
       type:'Survival game', status:'active',
       cover:'drift.jpg', artwork:'drift',
-      action:'Play', url:'', platform:'Browser', pending:'Browser play coming soon',
+      action:'Play', url:'play/drift/index.html', platform:'Browser',
       description:'You wake up in the snow at four in the morning. You have 24 minutes to get home before sunrise. Follow the roads, search empty cabins for something warm, and keep moving. Even when you stop to check the map, the clock keeps ticking.',
       previews:[
         {image:'drift.jpg',snow:true,alt:'Snow blowing through the forest at night'},
