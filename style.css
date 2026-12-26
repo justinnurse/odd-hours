@@ -74,7 +74,7 @@ nav a[aria-current]:after,nav a:hover:after{transform:scaleX(1)}
 .game-title{position:absolute;display:block;pointer-events:none}
 .unfit{background:#389de0}
 .band{background:#221e27}
-.drift{background:#104849}
+.drift{background:#1b2040}
 .toy{left:4%;top:27%;rotate:-8deg;color:#ffecaa;letter-spacing:-.046em;line-height:.87;font-family:Anybody,Arial,sans-serif;font-weight:900;
   font-size:9.9cqw;font-variation-settings:'wdth' 84;
   paint-order:stroke fill;-webkit-text-stroke:.046em #64221d;
@@ -83,7 +83,7 @@ nav a[aria-current]:after,nav a:hover:after{transform:scaleX(1)}
 .toy span+span{font-size:.94em;margin-top:.055em;color:#ffdb62}
 .toy i{font-size:.56em;vertical-align:middle;margin-left:.09em;font-style:normal;letter-spacing:-.07em}
 .band-logo{width:31%;left:3.5%;top:17%;rotate:-6deg;filter:drop-shadow(0 3px 6px #0007)}
-.snow{font:800 14cqw/.92 Barlow,Impact,sans-serif;letter-spacing:.21em;padding-left:.21em;text-transform:uppercase;color:#f0f6f2;top:45%;left:50%;transform:translate(-50%,-50%);mix-blend-mode:screen;text-shadow:0 0 .25em #b1e5fb33}
+.snow{font:800 14cqw/.92 Barlow,Impact,sans-serif;letter-spacing:.21em;padding-left:.21em;text-transform:uppercase;color:#f0f6f2;top:33%;left:40%;transform:translate(-50%,-50%);mix-blend-mode:screen;text-shadow:0 0 .25em #b1e5fb33}
 
 .stack.browsing .game-title{transition:top .58s var(--ease),translate .58s var(--ease),scale .58s var(--ease)}
 @container deck (width > 0px){
