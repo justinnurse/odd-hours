@@ -7,7 +7,7 @@ window.oddHours = {
       type:'Survival game', status:'Finishing touches',
       cover:'drift-cover.jpg', artwork:'drift',
       coverPreview:false, // Keeps the cover out of the row of previews.
-      action:'Play', url:'play/drift/index.html', platform:'Computer only', computerOnly:true, // Phones and tablets can't open it.
+      action:'Play', url:'play/drift/index.html', platform:'Desktop only', computerOnly:true, // Phones and tablets can't open it.
       description:'You wake up in the middle of the night, in the middle of the forest, cold and alone. Home is out there somewhere. You just have to find it before the sun comes up.',
       previews:[
         {image:'drift-video.jpg',video:'assets/drift.mp4',alt:'Walking through a snowy forest at night with a lantern'},
@@ -22,7 +22,7 @@ window.oddHours = {
       id:'the-long-shots', name:'The Long Shots',
       type:'Rhythm game', status:'20% complete',
       cover:'longshots.webp', artwork:'band',
-      pending:'Coming soon', platform:'Computer only', computerOnly:true, // Not ready to play. Add action and url when it is.
+      pending:'Coming soon', platform:'Desktop only', computerOnly:true, // Not ready to play. Add action and url when it is.
       description:'Play a garage band’s first show at prom, with June behind the camera. Hit the right chords to keep your bandmates in color. Miss a few and watch them fade back into pencil sketches.',
       previews:[
         {image:'on-stage.jpg',video:'assets/prom.mp4',alt:'The band on stage under the disco ball'},
@@ -35,7 +35,7 @@ window.oddHours = {
       type:'Party game', status:'70% complete',
       cover:'unfit.jpg', artwork:'unfit',
       coverPreview:false, // Keeps the cover out of the row of previews.
-      action:'Play', url:'play/unfit-for-purpose/index.html', platform:'Browser & mobile · Solo or with friends',
+      action:'Play', url:'play/unfit-for-purpose/index.html', platform:'Desktop & mobile · Solo or with friends',
       description:'You show up to the village games with a banana, a grand piano and a fainting goat. Nobody’s told you what they’re for. Luckily, your friends didn’t come prepared either.',
       previews:[
         {image:'unfit-video.jpg',video:'assets/unfit.mp4',alt:'Grabbing junk, building something with it, and finding out what it was for'},
@@ -46,6 +46,24 @@ window.oddHours = {
         {image:'unfit-maze.jpg',alt:'Creeping through a hedge maze at night with a goose around the corner'},
         {image:'unfit-bedtime.jpg',alt:'Holding up a bed while a hippo falls asleep on it'},
         {image:'unfit-parade.jpg',alt:'A marching band of hens leading the winner’s parade'}
+      ]
+    },
+    {
+      id:'battle-dice-blitz', name:'Battle Dice Blitz',
+      type:'Dice game', status:'New',
+      cover:'battle-dice-cover.jpg', artwork:'dice',
+      coverPreview:false, // Keeps the cover out of the row of previews.
+      action:'Play', url:'play/battle-dice-blitz/index.html', platform:'Desktop & mobile · Solo or with friends',
+      description:'You’ve got four good dice and a plan. So does everybody else at the table. The gold one in the middle belongs to all of you, and nobody’s going to leave it alone.',
+      previews:[
+        {image:'battle-dice-video.jpg',video:'assets/battle-dice.mp4',alt:'Rolling four sixes, fighting over the gold die, and taking the trophy'},
+        {image:'battle-dice-wild.jpg',alt:'Turning the gold die into a six for five of a kind'},
+        {image:'battle-dice-powers.jpg',alt:'Three gold powers to choose from in a Gold Blitz'},
+        {image:'battle-dice-steal.jpg',alt:'Stealing a five from another player'},
+        {image:'battle-dice-phones.jpg',alt:'Three phones playing the same game'},
+        {image:'battle-dice-table.jpg',alt:'Six players showing their dice at the same time'},
+        {image:'battle-dice-score.jpg',alt:'Taking fifty points for five of a kind'},
+        {image:'battle-dice-trophy.jpg',alt:'The winner’s trophy in a shower of confetti'}
       ]
     }
   ]
