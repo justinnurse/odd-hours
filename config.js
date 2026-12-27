@@ -20,14 +20,21 @@ window.oddHours = {
     },
     {
       id:'the-long-shots', name:'The Long Shots',
-      type:'Rhythm game', status:'20% complete',
-      cover:'longshots.webp', artwork:'band',
-      pending:'Coming soon', platform:'Desktop only', computerOnly:true, // Not ready to play. Add action and url when it is.
-      description:'Play a garage band’s first show at prom, with June behind the camera. Hit the right chords to keep your bandmates in color. Miss a few and watch them fade back into pencil sketches.',
+      type:'Rhythm game', status:'Chapter 1 out now',
+      cover:'long-shots-cover.jpg', artwork:'band',
+      coverPreview:false, // Keeps the cover out of the row of previews.
+      action:'Play', url:'play/the-long-shots/index.html', platform:'Desktop only', computerOnly:true, // Phones and tablets can't open it.
+      description:'You and your three best friends have one summer to get your band signed. After that, everybody has to get a real job. Nobody’s heard of you, and the car isn’t even yours.',
       previews:[
-        {image:'on-stage.jpg',video:'assets/prom.mp4',alt:'The band on stage under the disco ball'},
-        {image:'rehearsal.webp',alt:'A phone call interrupts rehearsal'},
-        {image:'backstage.webp',alt:'Waiting behind the curtain at prom'}
+        {image:'long-shots-video.jpg',video:'assets/long-shots.mp4',alt:'Playing songs with the band, from a borrowed car to a packed basement'},
+        {image:'long-shots-song.jpg',alt:'Hitting the notes while the four of them sing in the car'},
+        {image:'long-shots-booth.jpg',alt:'The band in a diner booth, shaking out an empty wallet'},
+        {image:'long-shots-napkin.jpg',alt:'Tyler as a rock star with eight arms, drawn on a napkin for his mom'},
+        {image:'long-shots-headbang.jpg',alt:'All four of them singing at the top of their lungs in the wagon'},
+        {image:'long-shots-road.jpg',alt:'Playing on the highway at night, past billboards of their own faces'},
+        {image:'long-shots-laugh.jpg',alt:'June on the phone while the band tries very hard not to laugh'},
+        {image:'long-shots-fight.jpg',alt:'Choosing a fighter: Wes, Cal and Tyler are terrified, Mo is in love'},
+        {image:'long-shots-canoe.jpg',alt:'Mo and Cal holding down a canoe on top of a couch on top of the car'}
       ]
     },
     {
