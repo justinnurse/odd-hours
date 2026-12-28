@@ -36,6 +36,10 @@
       "date": "2026-12-27",
       "notes": [
         "The whole game is out: ten chapters, ten songs. If you finished chapter 1, you carry on from there.",
+        "A new Odd Hours opening before the title, and a credits page on the main menu.",
+        "The game asks how hard you want it before you start. Medium is a good place to begin.",
+        "Every song starts with a stretch of open road before the first note.",
+        "Double points is easier to spot, and it runs more smoothly.",
         "Chapter 1 is here. Play the opening, the first song and June’s photo on a computer.",
         "The opening is now a moving cartoon, with new voices for everybody.",
         "New pictures from the first four chapters."
@@ -144,6 +148,12 @@
   ],
   "unfit-for-purpose": [
     {
+      "date": "2026-12-27",
+      "notes": [
+        "Online rooms open right away, and you keep your coins."
+      ]
+    },
+    {
       "date": "2026-12-26",
       "notes": [
         "Play online with friends: host a room, then share the link or the four-letter code.",
@@ -164,6 +174,23 @@
         "Name tags and item labels keep out of each other’s way.",
         "Small fixes to labels and signs.",
         "New front page."
+      ]
+    }
+  ],
+  "battle-dice-blitz": [
+    {
+      "date": "2026-12-27",
+      "notes": [
+        "Online rooms open right away. No more waiting for the server to wake up."
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "notes": [
+        "Battle Dice Blitz is here, for two to six players. Everybody shares the gold die.",
+        "Play online with friends, or practice against bots.",
+        "If your connection drops, you get your seat back.",
+        "The game now opens straight on the menu, with a new animated logo."
       ]
     }
   ]
