@@ -20,7 +20,7 @@ window.oddHours = {
     },
     {
       id:'the-long-shots', name:'The Long Shots',
-      type:'Rhythm game', status:'Chapter 1 out now',
+      type:'Rhythm game', status:'All ten chapters out now',
       cover:'long-shots-cover.jpg', artwork:'band',
       coverPreview:false, // Keeps the cover out of the row of previews.
       action:'Play', url:'play/the-long-shots/index.html', platform:'Desktop only', computerOnly:true, // Phones and tablets can't open it.
