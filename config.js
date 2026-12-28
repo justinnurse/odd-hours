@@ -57,7 +57,7 @@ window.oddHours = {
     },
     {
       id:'battle-dice-blitz', name:'Battle Dice Blitz',
-      type:'Dice game', status:'New',
+      type:'Dice game', status:'Finishing touches',
       cover:'battle-dice-cover.jpg', artwork:'dice',
       coverPreview:false, // Keeps the cover out of the row of previews.
       action:'Play', url:'play/battle-dice-blitz/index.html', platform:'Desktop & mobile · Solo or with friends',
