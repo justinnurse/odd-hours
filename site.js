@@ -299,6 +299,27 @@ fetch('assets/updates.json').then(r=>r.ok?r.json():{}).then(found=>{
   notes=found
   offerUpdates()
 }).catch(()=>{})
+// Feedback opens an email with the project's name in the subject.
+const inbox=['hello','madeatoddhours.com'].join('@') // In two parts, so programs that collect addresses for spam don't find it.
+function offerFeedback(project){
+  const link=$('#feedback')
+  link.textContent='Feedback'
+  link.setAttribute('aria-label','Feedback on '+project.name)
+  link.href=`mailto:${inbox}?subject=${encodeURIComponent('Feedback on '+project.name)}`
+}
+$('#feedback').onclick=()=>{
+  // Without an email program nothing opens and this page keeps the focus. Then the link shows the address itself.
+  const project=projects[index]
+  let opened=false
+  const left=()=>{opened=true}
+  addEventListener('blur',left)
+  setTimeout(()=>{
+    removeEventListener('blur',left)
+    if(opened || document.hidden || projects[index]!==project)return
+    $('#feedback').textContent=inbox
+    $('#feedback').removeAttribute('aria-label')
+  },1500)
+}
 $('#show-updates').onclick=()=>{
   const project=projects[index]
   $('#updates-heading').textContent=project.name+' updates'
@@ -346,6 +367,7 @@ function showProject(project){
   }
   renderPreviews(project)
   offerUpdates()
+  offerFeedback(project)
   $('#next-project').hidden=projects.length<2
   $('#next-project').href='#'+projects[mod(index+1)].id
 }
