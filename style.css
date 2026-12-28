@@ -83,7 +83,7 @@ nav a[aria-current]:after,nav a:hover:after{transform:scaleX(1)}
 .toy span{display:block}
 .toy span+span{font-size:.94em;margin-top:.055em;color:#ffdb62}
 .toy i{font-size:.56em;vertical-align:middle;margin-left:.09em;font-style:normal;letter-spacing:-.07em}
-.band-logo{width:31%;left:3.5%;top:17%;rotate:-6deg;filter:drop-shadow(0 3px 6px #0007)}
+.band-logo{width:29%;left:2.8%;top:25%;rotate:-6deg;filter:drop-shadow(0 3px 6px #0007)}
 .dice-logo{width:36%;left:3.4%;top:25%;filter:drop-shadow(0 4px 5px #0005)}
 .snow{font:800 14cqw/.92 Barlow,Impact,sans-serif;letter-spacing:.21em;padding-left:.21em;text-transform:uppercase;color:#f0f6f2;top:33%;left:40%;transform:translate(-50%,-50%);mix-blend-mode:screen;text-shadow:0 0 .25em #b1e5fb33}
 
