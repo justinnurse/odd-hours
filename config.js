@@ -3,21 +3,8 @@ window.oddHours = {
   // Status can be 'active', 'finished', 'experiment' or a custom label like '20% complete'.
   projects: [
     {
-      id:'reelspin', name:'Reelspin',
-      type:'Movie picker', status:'finished',
-      cover:'reelspin-logo.jpg', // The title is part of the cover.
-      coverPreview:false, // Keeps the cover out of the row of previews.
-      action:'Spin', url:'https://reelspin.madeatoddhours.com/', platform:'Desktop & mobile · Needs a free TMDB key',
-      description:'You’ve got two hours, nine streaming services, and somebody on the couch who’s fine with whatever. Say what you’re in the mood for, give it a spin, and watch what it lands on.',
-      previews:[
-        {image:'reelspin-spin.jpg',video:'assets/reelspin-spin.mp4',alt:'Setting a minimum rating and spinning a row of movie posters until it lands on one'},
-        {image:'reelspin-source-code.jpg',alt:'Source Code, picked from thrillers rated 7 or higher on IMDb, with its scores and where to stream it'},
-        {image:'reelspin-thor.jpg',alt:'Thor: Ragnarok, picked from movies rated 85% or higher on Rotten Tomatoes'}
-      ]
-    },
-    {
       id:'the-flesh-we-owe', name:'The Flesh We Owe',
-      type:'Action game', status:'Finishing touches',
+      type:'Action game', status:'Beta',
       cover:'flesh-cover.jpg', artwork:'flesh',
       coverPreview:false, // Keeps the cover out of the row of previews.
       action:'Play', url:'play/the-flesh-we-owe/index.html', platform:'Desktop only · For mature players', computerOnly:true, // Phones and tablets can't open it.
@@ -36,7 +23,7 @@ window.oddHours = {
     },
     {
       id:'wornline-rally', name:'Wornline Rally',
-      type:'Racing game', status:'In testing',
+      type:'Racing game', status:'Beta',
       cover:'wornline-cover.jpg', artwork:'rally',
       coverPreview:false, // Keeps the cover out of the row of previews.
       action:'Play', url:'play/wornline-rally/', platform:'Desktop only · Solo or with friends', computerOnly:true, // Phones and tablets can't open it.
@@ -54,7 +41,7 @@ window.oddHours = {
     },
     {
       id:'drift', name:'Drift',
-      type:'Survival game', status:'Finishing touches',
+      type:'Survival game', status:'Beta',
       cover:'drift-cover.jpg', artwork:'drift',
       coverPreview:false, // Keeps the cover out of the row of previews.
       action:'Play', url:'play/drift/index.html', platform:'Desktop only', computerOnly:true, // Phones and tablets can't open it.
@@ -70,7 +57,7 @@ window.oddHours = {
     },
     {
       id:'the-long-shots', name:'The Long Shots',
-      type:'Rhythm game', status:'All ten chapters out now',
+      type:'Rhythm game', status:'Beta',
       cover:'long-shots-cover.jpg', artwork:'band',
       coverPreview:false, // Keeps the cover out of the row of previews.
       action:'Play', url:'play/the-long-shots/index.html', platform:'Desktop only', computerOnly:true, // Phones and tablets can't open it.
@@ -89,7 +76,7 @@ window.oddHours = {
     },
     {
       id:'unfit-for-purpose', name:'Unfit for Purpose',
-      type:'Party game', status:'70% complete',
+      type:'Party game', status:'Beta',
       cover:'unfit.jpg', artwork:'unfit',
       coverPreview:false, // Keeps the cover out of the row of previews.
       action:'Play', url:'play/unfit-for-purpose/index.html', platform:'Desktop & mobile · Solo or with friends',
@@ -107,7 +94,7 @@ window.oddHours = {
     },
     {
       id:'battle-dice-blitz', name:'Battle Dice Blitz',
-      type:'Dice game', status:'Finishing touches',
+      type:'Dice game', status:'Beta',
       cover:'battle-dice-cover.jpg', artwork:'dice',
       coverPreview:false, // Keeps the cover out of the row of previews.
       action:'Play', url:'play/battle-dice-blitz/index.html', platform:'Desktop & mobile · Solo or with friends',
@@ -121,6 +108,19 @@ window.oddHours = {
         {image:'battle-dice-table.jpg',alt:'Six players showing their dice at the same time'},
         {image:'battle-dice-score.jpg',alt:'Taking fifty points for five of a kind'},
         {image:'battle-dice-trophy.jpg',alt:'The winner’s trophy in a shower of confetti'}
+      ]
+    },
+    {
+      id:'reelspin', name:'Reelspin',
+      type:'Movie picker', status:'finished',
+      cover:'reelspin-logo.jpg', // The title is part of the cover.
+      coverPreview:false, // Keeps the cover out of the row of previews.
+      action:'Spin', url:'https://reelspin.madeatoddhours.com/', platform:'Desktop & mobile · Needs a free TMDB key',
+      description:'You’ve got two hours, nine streaming services, and somebody on the couch who’s fine with whatever. Say what you’re in the mood for, give it a spin, and watch what it lands on.',
+      previews:[
+        {image:'reelspin-spin.jpg',video:'assets/reelspin-spin.mp4',alt:'Setting a minimum rating and spinning a row of movie posters until it lands on one'},
+        {image:'reelspin-source-code.jpg',alt:'Source Code, picked from thrillers rated 7 or higher on IMDb, with its scores and where to stream it'},
+        {image:'reelspin-thor.jpg',alt:'Thor: Ragnarok, picked from movies rated 85% or higher on Rotten Tomatoes'}
       ]
     }
   ]
