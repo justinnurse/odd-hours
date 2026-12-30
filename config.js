@@ -3,6 +3,20 @@ window.oddHours = {
   // Status can be 'active', 'finished', 'experiment' or a custom label like '20% complete'.
   projects: [
     {
+      id:'reelspin', name:'Reelspin',
+      type:'Movie picker', status:'finished',
+      cover:'reelspin-cover.jpg', // The title is part of the cover.
+      coverPreview:false, // Keeps the cover out of the row of previews.
+      action:'Spin', url:'https://reelspin.madeatoddhours.com/', platform:'Desktop & mobile · Needs a free TMDB key',
+      description:'You’ve got two hours, nine streaming services, and somebody on the couch who’s fine with whatever. Say what you’re in the mood for, give it a spin, and watch what it lands on.',
+      previews:[
+        {image:'reelspin-video.jpg',video:'assets/reelspin.mp4',alt:'Choosing genres and spinning a row of movie posters until it lands on one'},
+        {image:'reelspin-space.jpg',alt:'A science fiction movie picked by the spin, with where to stream it'},
+        {image:'reelspin-adventure.jpg',alt:'An adventure movie picked by the spin'},
+        {image:'reelspin-ticket.jpg',alt:'A paper ticket that says Admit one, price one API key'}
+      ]
+    },
+    {
       id:'the-flesh-we-owe', name:'The Flesh We Owe',
       type:'Action game', status:'Finishing touches',
       cover:'flesh-cover.jpg', artwork:'flesh',
