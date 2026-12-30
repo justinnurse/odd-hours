@@ -199,5 +199,55 @@
         "The game now opens straight on the menu, with a new animated logo."
       ]
     }
+  ],
+  "reelspin": [
+    {
+      "date": "2026-12-30",
+      "notes": [
+        "Reelspin is here. Bring your own free TMDB key, pick a mood and spin.",
+        "Fixed an error that stopped any spin with a minimum rating."
+      ]
+    }
+  ],
+  "the-flesh-we-owe": [
+    {
+      "date": "2026-12-30",
+      "notes": [
+        "The Flesh We Owe is here. Play it in the browser on a computer."
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "notes": [
+        "The opening road has a new layout, new scenery and new signs that an attack is coming.",
+        "Rebalanced the fights, the time you get to read an attack, and how you recover.",
+        "Smoother fighting, climbing and jumping."
+      ]
+    }
+  ],
+  "wornline-rally": [
+    {
+      "date": "2026-12-30",
+      "notes": [
+        "Wornline Rally is here: thirteen roads and twenty cars, alone or with friends online.",
+        "A credits page at the end of the top bar."
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "notes": [
+        "Every tire leaves a track and loose ground gives way. Braking takes longer on gravel, snow, mud and ice.",
+        "Crowds, marshals, animals and a helicopter along the roads, and room to run wide on most of them.",
+        "Showers, fog and a sandstorm on four more roads.",
+        "Rivals are faster, pick their own lines and recover better."
+      ]
+    },
+    {
+      "date": "2026-12-28",
+      "notes": [
+        "A soundtrack of 15 songs.",
+        "Weather can change in the middle of a race, and wet roads dry first where everybody drives."
+      ]
+    }
   ]
 }
