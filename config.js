@@ -5,7 +5,7 @@ window.oddHours = {
     {
       id:'reelspin', name:'Reelspin',
       type:'Movie picker', status:'finished',
-      cover:'reelspin-cat.jpg', // The title is part of the cover.
+      cover:'reelspin-logo.jpg', // The title is part of the cover.
       coverPreview:false, // Keeps the cover out of the row of previews.
       action:'Spin', url:'https://reelspin.madeatoddhours.com/', platform:'Desktop & mobile · Needs a free TMDB key',
       description:'You’ve got two hours, nine streaming services, and somebody on the couch who’s fine with whatever. Say what you’re in the mood for, give it a spin, and watch what it lands on.',
