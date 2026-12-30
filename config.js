@@ -3,6 +3,25 @@ window.oddHours = {
   // Status can be 'active', 'finished', 'experiment' or a custom label like '20% complete'.
   projects: [
     {
+      id:'the-flesh-we-owe', name:'The Flesh We Owe',
+      type:'Action game', status:'Finishing touches',
+      cover:'flesh-cover.jpg', artwork:'flesh',
+      coverPreview:false, // Keeps the cover out of the row of previews.
+      action:'Play', url:'play/the-flesh-we-owe/index.html', platform:'Desktop only · For mature players', computerOnly:true, // Phones and tablets can't open it.
+      description:'Forty years ago, they hanged you for sparing your sister the knife. Tonight you claw your way out of the ground, and the first words out of your mouth are in her voice. She needs one more thing from you.',
+      previews:[
+        {image:'flesh-video.jpg',video:'assets/flesh.mp4',alt:'Fighting and climbing through a gothic city, a drowned court, a paper theatre and a winter orchard'},
+        {image:'flesh-road.jpg',alt:'Sending a guard’s stolen blow down the road under a red moon'},
+        {image:'flesh-hand.jpg',alt:'Riding a giant hand up over the rooftops'},
+        {image:'flesh-ring.jpg',alt:'Jumping past a wedding ring as big as a house, with a candle burning inside'},
+        {image:'flesh-butcher.jpg',alt:'Fighting a giant butcher in the rain'},
+        {image:'flesh-diver.jpg',alt:'Standing on a raft of bubbles above a diver with two air hoses'},
+        {image:'flesh-plate.jpg',alt:'Running through a sunlit hall with a drowned city upside down beneath it'},
+        {image:'flesh-theatre.jpg',alt:'Climbing the shadows in a paper theatre'},
+        {image:'flesh-kite.jpg',alt:'Flying a kite at sunset while two shadows fight on the ground'}
+      ]
+    },
+    {
       id:'wornline-rally', name:'Wornline Rally',
       type:'Racing game', status:'In testing',
       cover:'wornline-cover.jpg', artwork:'rally',

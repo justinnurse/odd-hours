@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#060811" />
+    <meta
+      name="description"
+      content="A gothic action platformer for mature players. Steal a guard’s blow, walk on your last jump, and follow a sister’s voice through the city that devoured her."
+    />
+    <meta property="og:title" content="The Flesh We Owe" />
+    <meta
+      property="og:description"
+      content="For forty years they fed a city on your sister. Tonight she speaks."
+    />
+    <meta property="og:type" content="website" />
+    <script src="../../handheld.js"></script><script>if(window.handheld)location.replace('../../#the-flesh-we-owe')</script>
+<title>The Flesh We Owe</title>
+    <link rel="icon" href="./assets/thorn-B8d6cLhL.svg" />
+    <link rel="preload" as="image" href="./assets/watch-la_inNUK.webp" />
+    <script type="module" crossorigin src="./assets/index-D-lXJ63S.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BXXaGG84.css">
+  </head>
+  <body>
+    <main id="stage">
+      <div id="painting" hidden></div>
+      <div id="game" hidden>
+        <canvas id="world" width="768" height="432" aria-label="The Flesh We Owe game world"></canvas>
+        <div id="hud">
+          <div id="status">
+            <div class="bars">
+              <div id="hp"></div>
+              <div id="blood"></div>
+            </div>
+            <div id="crest"></div>
+            <div id="dash"></div>
+          </div>
+          <div id="place"></div>
+          <div id="room"></div>
+          <button id="map" aria-label="District map" title="District map (Tab)">
+            <svg viewBox="0 0 24 24"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3ZM9 2v17M15 5v17" /></svg>
+          </button>
+          <button id="pause" aria-label="Pause" title="Pause (Esc)">
+            <svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4" /></svg>
+          </button>
+        </div>
+        <div id="chapter"></div>
+        <div id="whisper"></div>
+        <div id="caption" aria-live="polite"></div>
+        <div id="guide"></div>
+        <div id="boss"></div>
+        <div id="loading" role="status" hidden>
+          <span id="loadPlace"></span>
+          <div id="progress"></div>
+        </div>
+      </div>
+      <canvas id="ash"></canvas>
+      <div id="title" hidden>
+        <h1><img src="./assets/debt-CcFN0rzS.webp" alt="The Flesh We Owe" /></h1>
+        <nav id="start"></nav>
+      </div>
+      <div id="overlay" hidden><section id="panel"></section></div>
+      <footer>
+        <div id="hints" hidden>
+          <span><kbd>↑</kbd><kbd>↓</kbd> Navigate</span><span><kbd>Enter</kbd> Select</span>
+        </div>
+        <div id="helpers">
+          <button id="mute" aria-label="Sound" title="Toggle sound (M)">
+            <svg viewBox="0 0 24 24">
+              <path d="M3 9h4l5-5v16l-5-5H3Z" fill="currentColor" />
+              <path class="on" d="M16 8a6 6 0 010 8 M19 5a10 10 0 010 14" />
+              <path class="off" d="m16 9 6 6m-6 0 6-6" />
+            </svg>
+          </button>
+          <button id="full" aria-label="Fullscreen" title="Fullscreen">
+            <svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6" /></svg>
+          </button>
+        </div>
+      </footer>
+      <div id="touch" hidden></div>
+      <section id="cinema" aria-label="An Odd Hours Game" data-reel="studio">
+        <div class="picture">
+          <canvas id="film" width="960" height="540" aria-hidden="true"></canvas>
+          <div id="intertitle" role="status" aria-live="polite"></div>
+          <div id="dialogue" aria-live="polite"></div>
+        </div>
+        <div id="projection">
+          <div id="reading" hidden>
+            <button
+              id="earlier"
+              aria-label="Previous page"
+              aria-keyshortcuts="ArrowLeft"
+              title="Previous page (←)"
+            >
+              ‹
+            </button>
+            <span id="folio"></span>
+            <button
+              id="later"
+              aria-label="Next page"
+              aria-keyshortcuts="ArrowRight"
+              title="Next page (→)"
+            >
+              ›
+            </button>
+          </div>
+          <button id="hold" hidden>Pause</button>
+          <button id="skip" aria-label="Skip">Skip</button>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
