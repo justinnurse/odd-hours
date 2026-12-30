@@ -7,7 +7,7 @@ window.oddHours = {
       type:'Action game', status:'Beta',
       cover:'flesh-cover.jpg', artwork:'flesh',
       coverPreview:false, // Keeps the cover out of the row of previews.
-      action:'Play', url:'play/the-flesh-we-owe/index.html', platform:'Desktop only · For mature players', computerOnly:true, // Phones and tablets can't open it.
+      action:'Play', url:'play/the-flesh-we-owe/index.html', platform:'Desktop only', players:'Solo', controller:true, mature:true, computerOnly:true, // Phones and tablets can't open it.
       description:'Forty years ago, they hanged you for sparing your sister the knife. Tonight you claw your way out of the ground, and the first words out of your mouth are in her voice. She needs one more thing from you.',
       previews:[
         {image:'flesh-video.jpg',video:'assets/flesh.mp4',alt:'Fighting and climbing through a gothic city, a drowned court, a paper theatre and a winter orchard'},
@@ -26,7 +26,7 @@ window.oddHours = {
       type:'Racing game', status:'Beta',
       cover:'wornline-cover.jpg', artwork:'rally',
       coverPreview:false, // Keeps the cover out of the row of previews.
-      action:'Play', url:'play/wornline-rally/', platform:'Desktop only · Solo or with friends', computerOnly:true, // Phones and tablets can't open it.
+      action:'Play', url:'play/wornline-rally/', platform:'Desktop only', players:'Solo or with friends', controller:true, computerOnly:true, // Phones and tablets can't open it.
       description:'Thirteen roads, twenty cars, and up to fifteen people who want the same corner you do. Every lap digs the road up a little more, so the line that worked on lap one might not be there on lap three.',
       previews:[
         {image:'wornline-video.jpg',video:'assets/wornline.mp4',alt:'Rally cars racing through a forest, snow, an old town, a night road and a desert'},
@@ -44,7 +44,7 @@ window.oddHours = {
       type:'Survival game', status:'Beta',
       cover:'drift-cover.jpg', artwork:'drift',
       coverPreview:false, // Keeps the cover out of the row of previews.
-      action:'Play', url:'play/drift/index.html', platform:'Desktop only', computerOnly:true, // Phones and tablets can't open it.
+      action:'Play', url:'play/drift/index.html', platform:'Desktop only', players:'Solo', computerOnly:true, // Phones and tablets can't open it.
       description:'You wake up in the middle of the night, in the middle of the forest, cold and alone. Home is out there somewhere. You just have to find it before the sun comes up.',
       previews:[
         {image:'drift-video.jpg',video:'assets/drift.mp4',alt:'Walking through a snowy forest at night with a lantern'},
@@ -60,7 +60,7 @@ window.oddHours = {
       type:'Rhythm game', status:'Beta',
       cover:'long-shots-cover.jpg', artwork:'band',
       coverPreview:false, // Keeps the cover out of the row of previews.
-      action:'Play', url:'play/the-long-shots/index.html', platform:'Desktop only', computerOnly:true, // Phones and tablets can't open it.
+      action:'Play', url:'play/the-long-shots/index.html', platform:'Desktop only', players:'Solo', controller:true, computerOnly:true, // Phones and tablets can't open it.
       description:'You and your three best friends have one summer to get your band signed. After that, everybody has to get a real job. Nobody’s heard of you, and the car isn’t even yours.',
       previews:[
         {image:'long-shots-video.jpg',video:'assets/long-shots.mp4',alt:'Playing songs with the band, from a borrowed car to a packed basement'},
@@ -79,7 +79,7 @@ window.oddHours = {
       type:'Party game', status:'Beta',
       cover:'unfit.jpg', artwork:'unfit',
       coverPreview:false, // Keeps the cover out of the row of previews.
-      action:'Play', url:'play/unfit-for-purpose/index.html', platform:'Desktop & mobile · Solo or with friends',
+      action:'Play', url:'play/unfit-for-purpose/index.html', platform:'Desktop & mobile', players:'Solo or with friends', controller:true,
       description:'You show up to the village games with a banana, a grand piano and a fainting goat. Nobody’s told you what they’re for. Luckily, your friends didn’t come prepared either.',
       previews:[
         {image:'unfit-video.jpg',video:'assets/unfit.mp4',alt:'Grabbing junk, building something with it, and finding out what it was for'},
@@ -97,7 +97,7 @@ window.oddHours = {
       type:'Dice game', status:'Beta',
       cover:'battle-dice-cover.jpg', artwork:'dice',
       coverPreview:false, // Keeps the cover out of the row of previews.
-      action:'Play', url:'play/battle-dice-blitz/index.html', platform:'Desktop & mobile · Solo or with friends',
+      action:'Play', url:'play/battle-dice-blitz/index.html', platform:'Desktop & mobile', players:'Solo or with friends',
       description:'You’ve got four good dice and a plan. So does everybody else at the table. The gold one in the middle belongs to all of you, and nobody’s going to leave it alone.',
       previews:[
         {image:'battle-dice-video.jpg',video:'assets/battle-dice.mp4',alt:'Rolling four sixes, fighting over the gold die, and taking the trophy'},
@@ -115,7 +115,7 @@ window.oddHours = {
       type:'Movie picker', status:'finished',
       cover:'reelspin-logo.jpg', // The title is part of the cover.
       coverPreview:false, // Keeps the cover out of the row of previews.
-      action:'Spin', url:'https://reelspin.madeatoddhours.com/', platform:'Desktop & mobile · Needs a free TMDB key',
+      action:'Spin', url:'https://reelspin.madeatoddhours.com/', platform:'Desktop & mobile', needs:'Needs a free TMDB key',
       description:'You’ve got two hours, nine streaming services, and somebody on the couch who’s fine with whatever. Say what you’re in the mood for, give it a spin, and watch what it lands on.',
       previews:[
         {image:'reelspin-spin.jpg',video:'assets/reelspin-spin.mp4',alt:'Setting a minimum rating and spinning a row of movie posters until it lands on one'},

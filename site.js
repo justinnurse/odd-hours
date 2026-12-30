@@ -348,8 +348,9 @@ function showProject(project){
   detail.dataset.artwork=project.artwork || ''
   $('#description').textContent=project.description
   $('#status').textContent=labels[project.status] || project.status || ''
-  $('#status').dataset.state=project.status || ''
-  $('#platform').textContent=[project.type,project.platform].filter(Boolean).join(' · ')
+  // Always in this order. Anything a project doesn't have is left out.
+  const facts=[project.type,project.platform,project.players,project.controller && 'Controller support',project.mature && 'Mature',project.needs]
+  $('#platform').replaceChildren(...facts.filter(Boolean).flatMap(fact=>[node('span','',fact),' ']))
   // Without a link the button stays, greyed out, and says why.
   const elsewhere=project.computerOnly && window.handheld
   const url=!elsewhere && project.url
