@@ -3,6 +3,24 @@ window.oddHours = {
   // Status can be 'active', 'finished', 'experiment' or a custom label like '20% complete'.
   projects: [
     {
+      id:'wornline-rally', name:'Wornline Rally',
+      type:'Racing game', status:'In testing',
+      cover:'wornline-cover.jpg', artwork:'rally',
+      coverPreview:false, // Keeps the cover out of the row of previews.
+      action:'Play', url:'play/wornline-rally/', platform:'Desktop only · Solo or with friends', computerOnly:true, // Phones and tablets can't open it.
+      description:'Thirteen roads, twenty cars, and up to fifteen people who want the same corner you do. Every lap digs the road up a little more, so the line that worked on lap one might not be there on lap three.',
+      previews:[
+        {image:'wornline-video.jpg',video:'assets/wornline.mp4',alt:'Rally cars racing through a forest, snow, an old town, a night road and a desert'},
+        {image:'wornline-town.jpg',alt:'Racing down a cobbled street between the houses of an old town'},
+        {image:'wornline-snow.jpg',alt:'Sliding through a bend in deep snow'},
+        {image:'wornline-canyon.jpg',alt:'A pack of cars in a long bend above a red canyon'},
+        {image:'wornline-night.jpg',alt:'Racing at dusk between lanterns and a red gate'},
+        {image:'wornline-docks.jpg',alt:'Braking for a bend in the rain at the docks'},
+        {image:'wornline-lakes.jpg',alt:'Dust trails on a gravel road through an autumn forest'},
+        {image:'wornline-cars.jpg',alt:'Choosing one of twenty cars'}
+      ]
+    },
+    {
       id:'drift', name:'Drift',
       type:'Survival game', status:'Finishing touches',
       cover:'drift-cover.jpg', artwork:'drift',

@@ -87,6 +87,7 @@ nav a[aria-current]:after,nav a:hover:after{transform:scaleX(1)}
 .dice-logo{width:36%;left:3.4%;top:25%;filter:drop-shadow(0 4px 5px #0005)}
 .snow{font:800 14cqw/.92 Barlow,Impact,sans-serif;letter-spacing:.21em;padding-left:.21em;text-transform:uppercase;color:#f0f6f2;top:33%;left:40%;transform:translate(-50%,-50%);mix-blend-mode:screen;text-shadow:0 0 .25em #b1e5fb33}
 
+.rally-logo{width:40%;left:3.4%;top:62%;filter:drop-shadow(0 4px 6px #0008)}
 .stack.browsing .game-title{transition:top .58s var(--ease),translate .58s var(--ease),scale .58s var(--ease)}
 @container deck (width > 0px){
   .stack .card:not([data-slot=front]) .game-title{top:50%;translate:0 -50%;scale:.78}
@@ -115,6 +116,7 @@ nav a[aria-current]:after,nav a:hover:after{transform:scaleX(1)}
 }
 #project[data-artwork=band]{--shade:22 10 16}
 #project[data-artwork=drift]{--shade:4 22 26}
+#project[data-artwork=rally]{--shade:26 18 10}
 #project[data-artwork=dice]{--shade:18 12 62}
 .project-media{
   position:absolute;inset:0 var(--gutter);overflow:hidden;z-index:-1;pointer-events:none;
@@ -138,6 +140,7 @@ nav a[aria-current]:after,nav a:hover:after{transform:scaleX(1)}
 .details h1 .toy{font-size:min(22cqw,11.8svh);rotate:-6deg;margin:0 0 .28em .02em}
 .details h1 .snow{font-size:29cqw;letter-spacing:.16em;padding:0}
 .details h1 .band-logo{width:min(89%,46svh);margin-left:-1cqw;rotate:-4deg}
+.details h1 .rally-logo{width:min(94%,56svh);margin-left:-1cqw}
 .details h1 .dice-logo{width:min(94%,50svh);margin-left:-1cqw}
 .details p{font-weight:565;line-height:1.26;letter-spacing:-.017em;text-wrap:pretty;text-shadow:0 1px 9px #0005}
 .launch{display:grid;justify-items:start;gap:max(22px,2.1cqw);margin-top:max(22px,2cqw)}
