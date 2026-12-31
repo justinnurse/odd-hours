@@ -3,6 +3,24 @@ window.oddHours = {
   // Status can be 'active', 'finished', 'experiment' or a custom label like '20% complete'.
   projects: [
     {
+      id:'dapper-dan', name:'Dapper Dan Doesn’t Want to Get Bullied Again',
+      type:'Comedy game', status:'Beta',
+      cover:'dapper-dan-cover.jpg', artwork:'dan',
+      coverPreview:false, // Keeps the cover out of the row of previews.
+      action:'Play', url:'play/dapper-dan/index.html', platform:'Desktop & mobile', players:'Solo', needs:'Brief flashes',
+      description:'Dan finally found an apartment he can afford, and the electricity is included 95% of the day. The other 5% is when he’s getting ready. You’ve got one minute to make him look like the photo, and the neighbors are already outside.',
+      previews:[
+        {image:'dapper-dan-video.jpg',video:'assets/dapper-dan.mp4',alt:'Getting Dan ready for a pirate cruise in the dark, then sending him out to three laughing neighbors'},
+        {image:'dapper-dan-brief.jpg',alt:'A photo of how Dan should look for his job interview'},
+        {image:'dapper-dan-mirror.jpg',alt:'Dan at the bathroom mirror with wild hair, stubble and zits, just before the lights go out'},
+        {image:'dapper-dan-cat.jpg',alt:'A black cat stealing the comb in the dark, with only Dan’s eyes showing'},
+        {image:'dapper-dan-wardrobe.jpg',alt:'Choosing clothes from a dim wardrobe with 58 seconds left'},
+        {image:'dapper-dan-neighbors.jpg',alt:'The neighbors laughing at Dan, who left for a pirate cruise in his underwear'},
+        {image:'dapper-dan-landlord.jpg',alt:'The landlord handing over the keys and admitting the power is on 95% of the day'},
+        {image:'dapper-dan-mornings.jpg',alt:'Ten of the twenty mornings, from a job interview to a battle of the bands'}
+      ]
+    },
+    {
       id:'the-flesh-we-owe', name:'The Flesh We Owe',
       type:'Action game', status:'Beta',
       cover:'flesh-cover.jpg', artwork:'flesh',
