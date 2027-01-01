@@ -3,6 +3,46 @@ window.oddHours = {
   // Status can be 'active', 'finished', 'experiment' or a custom label like '20% complete'.
   projects: [
     {
+      id:'the-long-shots', name:'The Long Shots',
+      type:'Rhythm game', status:'Beta',
+      cover:'long-shots-cover.jpg', artwork:'band',
+      coverPreview:false, // Keeps the cover out of the row of previews.
+      action:'Play', url:'play/the-long-shots/index.html', platform:'Desktop only', players:'Solo', controller:true, computerOnly:true, // Phones and tablets can't open it.
+      description:'You and your three best friends have one summer to get your band signed. After that, everybody has to get a real job. Nobody’s heard of you, and the car isn’t even yours.',
+      previews:[
+        {image:'long-shots-video.jpg',video:'assets/long-shots.mp4',alt:'Playing songs with the band, from a borrowed car to a packed basement'},
+        {image:'long-shots-song.jpg',alt:'Hitting the notes while the four of them sing in the car'},
+        {image:'long-shots-booth.jpg',alt:'The band in a diner booth, shaking out an empty wallet'},
+        {image:'long-shots-napkin.jpg',alt:'Tyler as a rock star with eight arms, drawn on a napkin for his mom'},
+        {image:'long-shots-headbang.jpg',alt:'All four of them singing at the top of their lungs in the wagon'},
+        {image:'long-shots-road.jpg',alt:'Playing on the highway at night, past billboards of their own faces'},
+        {image:'long-shots-laugh.jpg',alt:'June on the phone while the band tries very hard not to laugh'},
+        {image:'long-shots-fight.jpg',alt:'Choosing a fighter: Wes, Cal and Tyler are terrified, Mo is in love'},
+        {image:'long-shots-canoe.jpg',alt:'Mo and Cal holding down a canoe on top of a couch on top of the car'}
+      ]
+    },
+    {
+      id:'gas-money', name:'Gas Money',
+      type:'Album', status:'finished',
+      cover:'gas-money-cover.jpg', artwork:'gas', coverPreview:false,
+      platform:'10 songs', players:'29 minutes', needs:'Explicit',
+      description:'Ten songs by the band in The Long Shots. They called themselves Gas Money, mostly because they never had any.',
+      // Each song has a picture, a small picture and an MP3 in assets, numbered in this order. The ZIP is made while it downloads.
+      zip:{file:'gas-money.zip', mb:73},
+      tracks:[
+        {title:'Don’t Wait Up', shade:'13 10 20', length:164, mb:6.8},
+        {title:'Your Second Favorite Guy', shade:'5 14 24', length:225, mb:9.3},
+        {title:'Everybody Hates Her', shade:'23 10 26', length:138, mb:5.8},
+        {title:'All We Got', shade:'18 8 6', length:164, mb:6.8},
+        {title:'Don’t Make It Weird', shade:'11 7 24', length:160, mb:6.7},
+        {title:'We Used to Hang Out', shade:'10 26 30', length:194, mb:8.0},
+        {title:'Couldn’t Care Less', shade:'10 6 17', length:200, mb:8.2},
+        {title:'Nothing to Do', shade:'42 27 18', length:142, mb:5.9},
+        {title:'So Much for Potential', shade:'7 6 14', length:183, mb:7.6},
+        {title:'Last Good Weekend', shade:'8 7 26', length:168, mb:7.0}
+      ]
+    },
+    {
       id:'dapper-dan', name:'Dapper Dan Doesn’t Want to Get Bullied Again',
       type:'Comedy game', status:'Beta',
       cover:'dapper-dan-cover.jpg', artwork:'dan',
@@ -71,25 +111,6 @@ window.oddHours = {
         {image:'drift-log-cabin.jpg',alt:'Coming up to a snowed-in log cabin'},
         {image:'drift-farmhouse.jpg',alt:'Searching an empty farmhouse by lantern light'},
         {image:'drift-blizzard.jpg',alt:'Walking into a blizzard'}
-      ]
-    },
-    {
-      id:'the-long-shots', name:'The Long Shots',
-      type:'Rhythm game', status:'Beta',
-      cover:'long-shots-cover.jpg', artwork:'band',
-      coverPreview:false, // Keeps the cover out of the row of previews.
-      action:'Play', url:'play/the-long-shots/index.html', platform:'Desktop only', players:'Solo', controller:true, computerOnly:true, // Phones and tablets can't open it.
-      description:'You and your three best friends have one summer to get your band signed. After that, everybody has to get a real job. Nobody’s heard of you, and the car isn’t even yours.',
-      previews:[
-        {image:'long-shots-video.jpg',video:'assets/long-shots.mp4',alt:'Playing songs with the band, from a borrowed car to a packed basement'},
-        {image:'long-shots-song.jpg',alt:'Hitting the notes while the four of them sing in the car'},
-        {image:'long-shots-booth.jpg',alt:'The band in a diner booth, shaking out an empty wallet'},
-        {image:'long-shots-napkin.jpg',alt:'Tyler as a rock star with eight arms, drawn on a napkin for his mom'},
-        {image:'long-shots-headbang.jpg',alt:'All four of them singing at the top of their lungs in the wagon'},
-        {image:'long-shots-road.jpg',alt:'Playing on the highway at night, past billboards of their own faces'},
-        {image:'long-shots-laugh.jpg',alt:'June on the phone while the band tries very hard not to laugh'},
-        {image:'long-shots-fight.jpg',alt:'Choosing a fighter: Wes, Cal and Tyler are terrified, Mo is in love'},
-        {image:'long-shots-canoe.jpg',alt:'Mo and Cal holding down a canoe on top of a couch on top of the car'}
       ]
     },
     {

@@ -237,6 +237,91 @@ function preview(item){
   updatePlayback()
 }
 
+// An album plays on its own page. Each song's picture fills the page, and the row of pictures is the track list.
+const sound=new Audio()
+sound.preload='none'
+const listen=$('#listen'), toggle=$('#toggle'), seek=$('#seek')
+let album=null, song=0, seeking=false
+const clock=s=>Math.floor(s/60)+':'+pad(Math.floor(s%60))
+function showTime(){
+  const length=sound.duration||album?.tracks[song].length||0, at=seeking?seek.value*length:sound.currentTime
+  if(!seeking)seek.value=length?at/length:0
+  seek.style.setProperty('--at',seek.value*100+'%')
+  seek.setAttribute('aria-valuetext',length?clock(at)+' of '+clock(length):'')
+  $('#song-time').textContent=length?clock(at)+' / '+clock(length):''
+}
+function showSound(){
+  const on=!sound.paused
+  listen.querySelector('span').textContent=on?'Pause':'Listen'
+  listen.querySelector('use').setAttribute('href',on?'#pause':'#resume')
+  toggle.querySelector('use').setAttribute('href',on?'#pause':'#resume')
+  toggle.title=on?'Pause':'Play'
+  toggle.setAttribute('aria-label',toggle.title)
+  detail.classList.toggle('playing',on)
+}
+function pick(i,play){
+  song=i
+  const track=album.tracks[i], file='assets/gas-money-'+pad(i+1)
+  preview({image:file.slice(7)+'.jpg',alt:track.title})
+  detail.style.setProperty('--shade',track.shade)
+  $('#stills').childNodes.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))
+  $('#stills').childNodes[i].scrollIntoView({block:'nearest',inline:'nearest'})
+  $('#song-title').textContent=track.title
+  sound.src=file+'.mp3'
+  const name=track.title.replaceAll('’',"'")
+  $('#save-song').href=file+'.mp3'
+  $('#save-song').download=pad(i+1)+' '+name+'.mp3'
+  $('#save-song span').textContent=track.title+', '+Math.round(track.mb)+' MB'
+  showTime()
+  if(play)sound.play().catch(()=>{})
+  if('mediaSession' in navigator)navigator.mediaSession.metadata=new MediaMetadata({title:track.title,artist:album.name,album:album.name,artwork:[{src:'assets/gas-money-album.jpg',sizes:'1500x1500',type:'image/jpeg'}]})
+}
+function renderAlbum(project){
+  sound.pause()
+  album=project.tracks?project:null
+  $('#player').hidden=toggle.hidden=!album
+  closeSave()
+  detail.classList.toggle('album',Boolean(album))
+  detail.style.removeProperty('--shade')
+  if(!album)return
+  $('#save-all').href='assets/'+album.zip.file
+  $('#save-all').download=album.name+'.zip'
+  $('#save-all span').textContent=album.tracks.length+' songs in a ZIP, '+album.zip.mb+' MB'
+  $('#stills').hidden=false
+  $('#stills').replaceChildren(...album.tracks.map((track,i)=>{
+    const button=node('button'), thumb=new Image()
+    thumb.alt=''
+    thumb.src='assets/gas-money-'+pad(i+1)+'-small.jpg'
+    button.title=track.title
+    button.setAttribute('aria-label',track.title)
+    button.append(thumb)
+    button.onclick=()=>i===song && sound.src && !sound.paused ? null : pick(i,true)
+    return button
+  }))
+  pick(0,false)
+}
+listen.onclick=toggle.onclick=()=>sound.paused?sound.play().catch(()=>{}):sound.pause()
+// Download offers the song that's on, or all of them.
+const saveOpen=$('#save-open'), saveMenu=$('#save-menu')
+function closeSave(){saveMenu.hidden=true;saveOpen.setAttribute('aria-expanded','false')}
+saveOpen.onclick=()=>{saveMenu.hidden=!saveMenu.hidden;saveOpen.setAttribute('aria-expanded',String(!saveMenu.hidden))}
+saveMenu.onclick=()=>setTimeout(closeSave)
+addEventListener('pointerdown',e=>{if(!saveMenu.hidden && !$('#save').contains(e.target))closeSave()})
+addEventListener('keydown',e=>{
+  if(e.key!=='Escape' || saveMenu.hidden)return
+  e.preventDefault();e.stopPropagation()
+  closeSave();saveOpen.focus()
+},true)
+for(const event of ['play','pause'])sound.addEventListener(event,showSound)
+for(const event of ['timeupdate','loadedmetadata','emptied'])sound.addEventListener(event,showTime)
+sound.addEventListener('ended',()=>pick((song+1)%album.tracks.length,song+1<album.tracks.length))
+seek.oninput=()=>{seeking=true;showTime()}
+seek.onchange=()=>{if(sound.duration)sound.currentTime=seek.value*sound.duration;seeking=false;showTime()}
+if('mediaSession' in navigator){
+  navigator.mediaSession.setActionHandler('nexttrack',()=>album && pick((song+1)%album.tracks.length,true))
+  navigator.mediaSession.setActionHandler('previoustrack',()=>album && pick((song+album.tracks.length-1)%album.tracks.length,true))
+}
+
 function renderPreviews(project){
   const items=[...(project.previews||[])]
   if(project.coverPreview!==false && !items.some(p=>p.image===project.cover))items.push({image:project.cover,alt:project.name+' cover'})
@@ -366,7 +451,8 @@ function showProject(project){
     play.setAttribute('role','link')
     play.setAttribute('aria-disabled','true')
   }
-  renderPreviews(project)
+  renderAlbum(project)
+  if(!project.tracks)renderPreviews(project)
   offerUpdates()
   offerFeedback(project)
   $('#next-project').hidden=projects.length<2
@@ -386,7 +472,7 @@ function route(initial=false){
   if(slug==='about')history.replaceState(history.state,'','#home')
   const project = projects.find(p=>p.id===slug)
   if(expanded())closeViewer()
-  if(!project)stopPreview()
+  if(!project){stopPreview();sound.pause()}
   document.body.classList.toggle('immersive',Boolean(project))
   const variant=project?'#night':''
   const logo=$('.home img')

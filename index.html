@@ -26,6 +26,7 @@
       <symbol id="expand" viewBox="0 0 24 24">
         <path d="M4 9V4H9M15 4H20V9M20 15V20H15M9 20H4V15" fill="none" stroke="currentColor" stroke-width="2.4"/>
       </symbol>
+      <symbol id="download" viewBox="0 0 24 24"><path d="M12 3V16M6 10.5 12 16.5 18 10.5M4 20.5H20" fill="none" stroke="currentColor" stroke-width="2.4"/></symbol>
       <symbol id="pause" viewBox="0 0 24 24"><path fill="currentColor" d="M5 4H10V20H5ZM14 4H19V20H14Z"/></symbol>
       <symbol id="resume" viewBox="0 0 24 24"><path fill="currentColor" d="M6 3L21 12L6 21Z"/></symbol>
     </defs>
@@ -71,12 +72,27 @@
             <span id="platform"></span>
           </div>
           <a class="primary" id="play" target="_blank" rel="noopener"><span></span><svg aria-hidden="true"><use href="#link-arrow"/></svg></a>
+          <div id="player" hidden>
+            <button class="primary" id="listen"><span>Listen</span><svg aria-hidden="true"><use href="#resume"/></svg></button>
+            <div id="save">
+              <button class="primary" id="save-open" aria-expanded="false" aria-controls="save-menu">Download<svg aria-hidden="true"><use href="#download"/></svg></button>
+              <div id="save-menu" hidden>
+                <a id="save-song"><strong>Just this song</strong><span></span></a>
+                <a id="save-all"><strong>Download all</strong><span></span></a>
+              </div>
+            </div>
+            <div id="song">
+              <strong id="song-title"></strong>
+              <div><input type="range" id="seek" min="0" max="1" step="any" value="0" aria-label="Position in the song"><span id="song-time"></span></div>
+            </div>
+          </div>
         </div>
       </div>
       <div class="media-foot">
         <div class="media-controls">
           <div id="stills" role="group" aria-label="Project previews"></div>
           <button id="motion" class="round" aria-label="Pause preview"><svg aria-hidden="true"><use href="#pause"/></svg></button>
+          <button id="toggle" class="round" aria-label="Play" hidden><svg aria-hidden="true"><use href="#resume"/></svg></button>
           <button id="enlarge" class="round" aria-label="Expand preview"><svg aria-hidden="true"><use href="#expand"/></svg></button>
         </div>
         <a id="next-project">Next project <svg aria-hidden="true"><use href="#arrow"/></svg></a>
@@ -89,6 +105,7 @@
   <template id="art-rally"><img class="game-title rally-logo" src="assets/wornline-logo.webp" alt=""></template>
   <template id="art-flesh"><img class="game-title flesh-logo" src="assets/flesh-logo.webp" alt=""></template>
   <template id="art-dan"><img class="game-title dan-logo" src="assets/dapper-dan-logo.webp" alt=""></template>
+  <template id="art-gas"><img class="game-title gas-logo" src="assets/gas-money-card.webp" alt=""></template>
   <template id="art-drift"><span class="game-title snow">Drift</span></template>
   <dialog id="viewer" aria-label="Expanded preview">
     <button class="close" aria-label="Close preview"><svg aria-hidden="true" viewBox="0 0 32 32"><path d="m4 4 24 24M4 28 28 4" stroke="currentColor" stroke-width="4"/></svg></button>

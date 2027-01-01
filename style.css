@@ -275,3 +275,49 @@ dialog .primary{font-size:22px}
 @media(prefers-reduced-motion:reduce){
   *,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
+
+/* Gas Money: the album page plays its own songs */
+.gas{background:#ff4b45}
+.gas-logo{width:30%;left:3%;top:50.5%;filter:drop-shadow(0 4px 6px #0007)}
+.details h1 .gas-logo{width:min(78%,42svh);margin-left:-.6cqw}
+#player{display:flex;align-items:center;gap:max(12px,1cqw)}
+#listen{background:white;color:var(--ink);flex:none;min-width:6.6em;justify-content:space-between}
+#listen:hover{background:var(--hi)}
+#song{display:grid;gap:.35em;margin-left:max(6px,.7cqw);width:max(270px,25cqw);font-size:max(17px,1.35cqw);text-shadow:0 1px 9px #0007}
+#song strong{font-weight:740;font-size:1.12em}
+#song>div{display:flex;align-items:center;gap:.8em;min-height:20px}
+#song-time{font:600 .74em/1 'SFMono-Regular',Consolas,'Liberation Mono',monospace;letter-spacing:-.02em;white-space:nowrap;min-width:8.6em}
+#seek{--at:0%;appearance:none;flex:1;min-width:0;height:20px;margin:0;background:none;cursor:pointer}
+#seek::-webkit-slider-runnable-track{height:4px;background:linear-gradient(to right,var(--hi) var(--at),#fff6 var(--at))}
+#seek::-moz-range-track{height:4px;background:linear-gradient(to right,var(--hi) var(--at),#fff6 var(--at))}
+#seek::-webkit-slider-thumb{appearance:none;width:14px;height:14px;margin-top:-5px;border-radius:50%;background:var(--hi)}
+#seek::-moz-range-thumb{width:14px;height:14px;border:0;border-radius:50%;background:var(--hi)}
+.album #stills button[aria-pressed=true]{outline-color:var(--hi)}
+.album #motion{display:none}
+@media (min-width:761px) and (min-aspect-ratio:9/10){.album #stills button{width:clamp(48px,5.3cqw,88px)}}
+#save{position:relative;flex:none}
+#save-menu{position:absolute;z-index:3;left:0;bottom:calc(100% + 14px);width:max-content;min-width:250px;max-width:min(86vw,360px);background:white;color:var(--ink);padding:8px;animation:enter .18s var(--ease);letter-spacing:-.015em}
+#save-menu a{display:grid;gap:.15em;padding:12px 14px 13px;font-size:16px;font-weight:540;line-height:1.25}
+#save-menu a+a{border-top:2px solid var(--ink)}
+#save-menu strong{font-size:20px;font-weight:760;letter-spacing:-.03em}
+#save-menu a:hover{background:var(--hi)}
+#save-menu a:focus-visible{outline-color:#4040fa;outline-offset:-4px}
+#save-open{background:rgb(var(--shade)/.55);box-shadow:inset 0 0 0 2px white}
+#save-open:hover,#save-open[aria-expanded=true]{background:var(--hi);color:var(--ink);box-shadow:none}
+@media (max-width:374px){#listen,#save-open{font-size:18px;padding-inline:.9em;gap:.6em} #listen{min-width:5.7em}}
+/* The picture only moves while the music plays. */
+@keyframes sway{from{scale:1}to{scale:1.07}}
+.album #feature img{animation:reveal .35s ease-out,sway 16s ease-in-out infinite alternate;animation-play-state:running,paused}
+.album.playing #feature img{animation-play-state:running,running}
+@media (max-width:760px),(max-aspect-ratio:9/10){
+  .details h1 .gas-logo{width:min(56%,26svh)}
+  #player{flex-wrap:wrap}
+  #song{flex:1 1 100%;width:auto;margin:6px 0 0}
+  #save-menu{left:auto;right:0}
+}
+@media (min-width:761px) and (min-aspect-ratio:9/10) and (max-height:900px){
+  .details h1 .gas-logo{width:min(66%,34svh)}
+}
+@media (max-width:760px),(max-aspect-ratio:9/10){
+  .album .project-media{mask-image:linear-gradient(#000 calc(100% - 3px),transparent calc(100% - 1px))}
+}
