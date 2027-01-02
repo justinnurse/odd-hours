@@ -77,6 +77,7 @@ nav a[aria-current]:after,nav a:hover:after{transform:scaleX(1)}
 .drift{background:#1b2040}
 .dice{background:#2a1a9c}
 .dan{background:#00001b}
+.stardust{background:#02021a}
 .toy{left:4%;top:27%;rotate:-8deg;color:#ffecaa;letter-spacing:-.046em;line-height:.87;font-family:Anybody,Arial,sans-serif;font-weight:900;
   font-size:9.9cqw;font-variation-settings:'wdth' 84;
   paint-order:stroke fill;-webkit-text-stroke:.046em #64221d;
@@ -91,6 +92,7 @@ nav a[aria-current]:after,nav a:hover:after{transform:scaleX(1)}
 .rally-logo{width:40%;left:3.4%;top:62%;filter:drop-shadow(0 4px 6px #0008)}
 .flesh-logo{width:33%;left:5.5%;top:27%;filter:drop-shadow(0 4px 8px #000a)}
 .dan-logo{width:32%;left:4.5%;top:25%;rotate:-3deg}
+.stardust-logo{width:39%;left:4.5%;top:27%;filter:drop-shadow(0 3px 8px #01011299)}
 .stack.browsing .game-title{transition:top .58s var(--ease),translate .58s var(--ease),scale .58s var(--ease)}
 @container deck (width > 0px){
   .stack .card:not([data-slot=front]) .game-title{top:50%;translate:0 -50%;scale:.78}
@@ -123,6 +125,7 @@ nav a[aria-current]:after,nav a:hover:after{transform:scaleX(1)}
 #project[data-artwork=flesh]{--shade:12 8 20}
 #project[data-artwork=dice]{--shade:18 12 62}
 #project[data-artwork=dan]{--shade:12 10 32}
+#project[data-artwork=stardust]{--shade:3 4 25}
 .project-media{
   position:absolute;inset:0 var(--gutter);overflow:hidden;z-index:-1;pointer-events:none;
   /* Fade the overlays together with the artwork so neither edge leaves a seam. */
@@ -149,7 +152,12 @@ nav a[aria-current]:after,nav a:hover:after{transform:scaleX(1)}
 .details h1 .flesh-logo{width:min(80%,44svh);margin-left:-.6cqw}
 .details h1 .dice-logo{width:min(94%,50svh);margin-left:-1cqw}
 .details h1 .dan-logo{width:min(76%,42svh);margin-left:-1cqw}
+.details h1 .stardust-logo{width:min(90%,52svh);margin-left:-.5cqw}
 .details p{font-weight:565;line-height:1.26;letter-spacing:-.017em;text-wrap:pretty;text-shadow:0 1px 9px #0005}
+.details #made{font:480 max(16px,1.25cqw)/1.35 Bricolage,Arial,sans-serif;letter-spacing:-.005em;margin-top:1em}
+#made a{position:relative;white-space:nowrap;font-weight:640;text-decoration:underline;text-decoration-thickness:.09em;text-underline-offset:.22em}
+#made a::before{content:'';position:absolute;inset:50% -.5em auto;height:44px;translate:0 -50%}
+#made a:hover{color:var(--hi)}
 .launch{display:grid;justify-items:start;gap:max(22px,2.1cqw);margin-top:max(22px,2cqw)}
 .primary{display:inline-flex;align-items:center;gap:.85em;background:var(--ink);color:white;font-size:max(22px,2cqw);letter-spacing:-.035em;font-weight:740;padding:.62em 1.1em .67em;border-radius:99px;transition:color .16s,background .16s}
 .primary svg{height:.83em;width:.83em}
@@ -242,11 +250,12 @@ dialog .primary{font-size:22px}
   .details h1 .flesh-logo{width:56%}
   .details h1 .dice-logo{width:66%}
   .details h1 .dan-logo{width:min(54%,26svh)}
+  .details h1 .stardust-logo{width:min(68%,34svh)}
   .details h1 .snow{font-size:20cqw}
   .intro,.details p{font-size:clamp(18px,4.75vw,28px)}
   .details p{max-width:32em}
   .launch{gap:clamp(18px,5vw,32px);margin-top:clamp(16px,4.4vw,30px)}
-  .meta{font-size:clamp(15px,4vw,22px)}
+  .meta,.details #made{font-size:clamp(15px,4vw,22px)}
   #platform{width:auto;max-width:none}
   #play{padding-inline:1em}
   .primary{font-size:clamp(21px,5.3vw,32px)}
@@ -270,6 +279,7 @@ dialog .primary{font-size:22px}
   .details h1 .flesh-logo{width:min(62%,30svh)}
   .details h1 .dice-logo{width:min(84%,44svh)}
   .details h1 .dan-logo{width:min(56%,29svh)}
+  .details h1 .stardust-logo{width:min(74%,40svh)}
   .launch{gap:max(14px,2.3svh);margin-top:max(14px,2.3svh)}
 }
 @media(prefers-reduced-motion:reduce){

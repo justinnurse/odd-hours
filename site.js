@@ -432,6 +432,13 @@ function showProject(project){
   heading.replaceChildren(title ? title.content.cloneNode(true) : project.name)
   detail.dataset.artwork=project.artwork || ''
   $('#description').textContent=project.description
+  const made=$('#made')
+  made.hidden=!project.made
+  if(project.made){
+    made.firstElementChild.textContent=project.made.text
+    made.lastElementChild.textContent=project.made.link
+    made.lastElementChild.href=project.made.url
+  }
   $('#status').textContent=labels[project.status] || project.status || ''
   // Always in this order. Anything a project doesn't have is left out.
   const facts=[project.type,project.platform,project.players,project.controller && 'Controller support',project.mature && 'Mature',project.needs]

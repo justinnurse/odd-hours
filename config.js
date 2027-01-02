@@ -43,6 +43,23 @@ window.oddHours = {
       ]
     },
     {
+      id:'stardust-sketchbook', name:'Stardust Sketchbook',
+      type:'Puzzle game', status:'Beta',
+      cover:'stardust-cover.jpg', artwork:'stardust',
+      coverPreview:false, // Keeps the cover out of the row of previews.
+      action:'Play', url:'play/stardust-sketchbook/index.html', platform:'Desktop & mobile', players:'Solo', needs:'Sideways on phones',
+      description:'You take your sketch journal everywhere. During the day, you draw the little things you want to remember. At night, you lie back in the grass, reach up, and draw them again, one star at a time.',
+      made:{text:'Made for Trijam #405, a three-hour game jam.', link:'See it on itch.io', url:'https://madeatoddhours.itch.io/stardust-sketchbook'},
+      previews:[
+        {image:'stardust-video.jpg',video:'assets/stardust.mp4',alt:'Reading a journal page about a sailboat, then drawing it in the sky with stars, followed by a cabin, a balloon and a swan'},
+        {image:'stardust-journal.jpg',alt:'A journal page about a runaway kite, with a pencil drawing'},
+        {image:'stardust-cabin.jpg',alt:'A finished little cabin made of gold, blue and white stars'},
+        {image:'stardust-fish.jpg',alt:'A finished fish made of stars'},
+        {image:'stardust-balloon.jpg',alt:'A finished hot-air balloon made of stars'},
+        {image:'stardust-swan.jpg',alt:'A finished swan made of stars, gliding on the water'}
+      ]
+    },
+    {
       id:'dapper-dan', name:'Dapper Dan Doesn’t Want to Get Bullied Again',
       type:'Comedy game', status:'Beta',
       cover:'dapper-dan-cover.jpg', artwork:'dan',
