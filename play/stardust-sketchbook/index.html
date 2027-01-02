@@ -280,6 +280,130 @@ body.ready #hint{display:none}
 @media(max-height:570px) and (max-width:890px) and (orientation:landscape){#nights{width:50vw;left:46%}}
 body.loading #title,body.loading #utilities{display:none}
 body{background:#030419}
+/* Keep controls on the visible glass, including after the browser bars move. */
+:root{
+ --view:100vh;--edge-l:env(safe-area-inset-left,0px);--edge-r:env(safe-area-inset-right,0px);
+ --edge-t:env(safe-area-inset-top,0px);--edge-b:env(safe-area-inset-bottom,0px)
+}
+@supports(height:100dvh){:root{--view:100dvh}}
+html,body{overscroll-behavior:none;-webkit-text-size-adjust:100%}
+body{position:fixed;inset:0;height:var(--view);-webkit-user-select:none;-webkit-touch-callout:none}
+#credits{overscroll-behavior:contain}
+@media(hover:none){
+ button:enabled:hover{transform:none;filter:none}
+ #nights button:hover svg{transform:none;color:inherit}
+ #nights button[aria-current=true] svg{transform:scale(1.45);color:#ffdb94}
+}
+@media(orientation:landscape) and (max-height:600px){
+ :root{
+  --usable:calc(var(--view) - var(--edge-t) - var(--edge-b));
+  --gutter:max(9px,var(--edge-l),var(--edge-r));
+  --top:calc(var(--edge-t) + clamp(5px,var(--usable)*.024,13px));
+  --rail:clamp(54px,var(--usable)*.162,74px);
+  --reader:clamp(16px,min(2.37vw,var(--usable)*.050),22px)
+ }
+ #utilities{top:var(--top);right:var(--gutter);gap:5px}
+ #mixer{height:40px;padding-right:10px}
+ #mixer #sound,#full{height:40px;width:40px}
+ #volume{width:clamp(55px,8vw,80px);height:36px}
+ #volume::-webkit-slider-thumb{height:17px;width:17px}
+ #menu,#corner{top:var(--top);left:var(--gutter);height:40px;gap:7px}
+ #menu{font-size:18px;gap:2px}
+ #photo{width:40px;height:40px}
+ #counter{font-size:14px;letter-spacing:1px}
+ #title{padding:var(--edge-t) 0 var(--edge-b);gap:clamp(7px,var(--usable)*.035,18px)}
+ #signature{width:min(71vw,calc((var(--usable) - 119px)*1.9),calc(var(--usable)*1.16));flex:none}
+ #frontActions{gap:5px}
+ #start,#thanks{height:41px;font-size:19px}
+ #thanks{padding:0 18px}
+ /* The printed spread scales separately from the reading size. */
+ #memory{
+  --height:calc((var(--usable) - var(--rail))*1.085);
+  --w:min(calc(100vw - var(--gutter)*2 + 10px),max(635px,calc(var(--height)*2.12)))
+ }
+ #book{top:calc(var(--edge-t) + var(--rail));bottom:auto}
+ #nights{top:calc(var(--edge-t) + var(--rail)*.24);height:calc(var(--rail)*.38);bottom:auto;
+  left:calc(50% - 44px);width:min(590px,calc(100vw - var(--gutter)*2 - 213px - clamp(35px,5vw,58px)))}
+ #memory:has(~ #utilities #full[hidden]) #nights{width:min(590px,calc(100vw - var(--gutter)*2 - 168px - clamp(35px,5vw,58px)));left:calc(50% - 22px)}
+ #nights button{height:46px}
+ #nights button svg,#nights button.lit svg{width:16px;height:18px}
+ #nights button:after{font-size:14px;top:calc(23px + var(--rail)*.245);line-height:1}
+ #nights button[aria-current=true]:before{height:26px;width:26px}
+ #entry,#note{
+  left:13%;width:34.2%;top:7.2%;bottom:26%;transform:none;color:#201d36;
+  overflow-y:auto;touch-action:pan-y;overscroll-behavior:contain;scrollbar-width:thin
+ }
+ #note{top:7%;bottom:16%;display:flex;flex-direction:column;justify-content:safe center}
+ #day{font-size:clamp(14px,var(--reader)*.95,20px);line-height:1.1}
+ #heading,#opening h1{font:clamp(23px,min(4.35cqw,var(--usable)*.082),38px)/1.05 Book;letter-spacing:-.025em}
+ #heading{margin:.20em 0 .28em}
+ #opening h1{margin:0 0 .45em}
+ #story,#opening p{font:var(--reader)/1.26 Ink;transform:none;margin:0;white-space:normal}
+ #opening p+p{margin-top:.38em}
+ #story span{display:block;margin-top:.38em}
+ #picture,#picture.boat,#lakeSketch{left:70%;top:5%;width:min(34%,calc(var(--height)*.50));translate:-50% 0}
+ #picture.boat{top:1%;width:min(38%,calc(var(--height)*.56))}
+ #lakeSketch{top:13%;width:min(34%,calc(var(--height)*.72))}
+ #begin,#turn{
+  left:70%;translate:-50% 0;top:56%;height:clamp(34px,var(--usable)*.105,48px);
+  width:clamp(142px,28%,215px);font:clamp(17px,var(--reader)*1.06,23px)/1 Book;gap:6px;border-radius:30px
+ }
+ #turn{top:63%}
+ #begin svg{width:1em;height:1em}
+ #turn svg{width:1.6em;height:1em}
+ #begin:after,#turn:after{content:"";position:absolute;inset:-4px 0}
+ #prevpage,#nextpage{width:11%;height:44px;top:calc(78% - 22px)}
+ #prevpage{left:10%}#nextpage{right:10%}
+ #prevpage svg,#nextpage svg{width:clamp(31px,5.5cqw,47px);height:21px}
+ #bottom{bottom:calc(var(--edge-b) + var(--usable)*.048)}
+ #hint{font:clamp(18px,var(--usable)*.05,23px)/1.13 Book;color:#fff9e8;max-width:90%}
+ #sail,#sail:enabled:hover,#sail:enabled:active{height:42px;font-size:16px;bottom:calc(var(--edge-b) + 8px);padding:0 21px}
+ #endbox{bottom:calc(var(--edge-b) + 7px);display:flex;align-items:center;justify-content:center;gap:4vw;padding-inline:var(--gutter)}
+ #end h2{font:clamp(20px,3.5vw,28px)/1 Book}
+ #endbox button{height:42px;padding:0 17px;font-size:16px}
+ #endbox .row{gap:8px}
+ #endbox button svg{width:18px;height:18px}
+ #credits{padding:var(--edge-t) var(--gutter) var(--edge-b)}
+ .creditPage{width:min(100%,800px);padding:10px 0;gap:clamp(8px,var(--usable)*.03,18px)}
+ .creditPage h1{font-size:clamp(28px,var(--usable)*.092,42px)}
+ .creditPage dl{padding-block:10px;gap:clamp(8px,var(--usable)*.03,18px) 12px}
+ .creditPage dd{font-size:19px;margin-top:3px}
+ .creditPage dt{font-size:11px;letter-spacing:.09em}
+ .creditPage p{max-width:96%;margin:0;font-size:14px;line-height:1.3}
+ #back{height:41px;font-size:16px}
+}
+@media(orientation:landscape) and (max-height:350px){
+ #entry{top:6%;bottom:26%}
+ #note{top:6%;left:13.5%;width:34%;bottom:15.5%}
+ #heading,#opening h1{margin:3px 0 6px}
+ #story,#opening p{line-height:1.19}
+ #story span{display:inline;margin:0}
+ #opening p+p{margin-top:5px}
+ #endbox{gap:16px}
+ #endbox button{padding:0 13px}
+}
+
+@media(orientation:landscape) and (max-height:600px){
+ #entry.tight #story span{display:inline;margin:0}
+ #entry.tight #story,#note.tight p{line-height:1.18;letter-spacing:-.012em}
+ #entry.tight #heading,#note.tight h1{margin:2px 0 5px}
+ #note.tight p+p{margin-top:2px}
+ #entry.short #day{display:none}
+ #entry.short #heading{font-size:22px}
+ #entry.short #story{line-height:1.16}
+ #entry.short{top:5%;bottom:25%}
+ #note.short{top:5%;bottom:14.5%}
+ #note.short p{line-height:1.14}
+ #note.short h1{font-size:22px}
+}
+@media(orientation:landscape) and (max-height:310px){
+ .creditPage{gap:6px;padding:6px 0}
+ .creditPage dl{gap:6px 8px;padding-block:6px}
+ .creditPage dd{font-size:17px}
+ .creditPage p{font-size:13px}
+ #endbox button svg{display:none}
+ #endbox button,#sail,#sail:enabled:hover,#sail:enabled:active{height:38px}
+}
 </style></head><body data-mode="title" class="loading">
 <canvas id="sky" aria-label="A starry sky over the lake"></canvas>
 <section id="title">
@@ -485,7 +609,11 @@ function paintBook(){
  let item=pages[page],num=page+1
  $('day').textContent='Day '+num
  $('heading').textContent=item.title
- $('story').textContent=item.story
+ const [first,second]=item.story.split('\n\n')
+ const paragraph=document.createElement('span')
+ paragraph.textContent=second||''
+ $('story').replaceChildren(first+'\n\n',paragraph)
+ $('entry').scrollTop=0
  $('caption').textContent='Day '+num+' · '+item.title
  updateNights()
  $('prevpage').setAttribute('aria-label',page?'Previous entry':'Opening page');$('nextpage').disabled=num===pages.length
@@ -508,9 +636,20 @@ function displayNote(visible){
  $('spread').hidden=visible
  $('nights').hidden=visible
 }
+// Measure after layout and after the handwriting font arrives. Compact the
+// paragraph gaps before giving up any space for the story itself.
+function fitJournal(){
+ if(mode!=='memory')return
+ const text=$('opening').hidden?$('entry'):$('note')
+ text.classList.remove('tight','short')
+ if(!compact.matches)return
+ if(text.scrollHeight>text.clientHeight)text.classList.add('tight')
+ if(text.scrollHeight>text.clientHeight)text.classList.add('short')
+}
 function showNote(){
  if(lowering)return
  displayNote(true)
+ $('note').scrollTop=0
  stage('memory')
  if(!reduced)$('opening').animate([{opacity:0,transform:'translateX(-7px)'},{opacity:1,transform:'none'}],{duration:360})
 }
@@ -596,11 +735,16 @@ $('full').hidden=!document.fullscreenEnabled
 $('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{}}
 const tau=Math.PI*2,clamp=(x,a,b)=>Math.max(a,Math.min(x,b)),len=Math.hypot
 function randomSeq(seed){return ()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296)}
-const random=randomSeq(405),reduced=matchMedia('(prefers-reduced-motion:reduce)').matches
+const random=randomSeq(405)
+const motionPreference=matchMedia('(prefers-reduced-motion:reduce)')
+const compact=matchMedia('(orientation:landscape) and (max-height:600px)')
+let reduced=motionPreference.matches
+motionPreference.addEventListener('change',()=>{reduced=motionPreference.matches})
 let W,H,D,S,X,Y,time=0,last=0,arrival=0,active=null,hover=null,snap=-1,point=null,closeAmt=0
 let stars=[],strokes=[],sparks=[],finished=0,notice=0
 const colors=['#fff1cf','#ffc265','#76eaff']
 let loosePositions=[]
+let insetX=0,insetTop=0,insetBottom=0
 const skyLimit=16
 const supplySize=item=>Math.max(skyLimit,item.points.length+3)
 const appearing=new WeakMap()
@@ -634,16 +778,17 @@ function scatter(){
  if(!anchors.length)return
  const roll=randomSeq(405+page),guide=anchors.map((_,i)=>target(i))
  const pad=Math.min(42,Math.max(22,S*33))
- const top=Math.max(86,H*.128),bottom=H*.80
+ const top=compact.matches?insetTop+68:Math.max(86,H*.128)
+ const bottom=compact.matches?H-insetBottom-57:H*.80
  const halfWidth=Math.max(...guide.map(([x])=>Math.abs(x-X)))
  const halfHeight=Math.max(...guide.map(([,y])=>Math.abs(y-Y)))
  for(let i=0;i<supplySize(pages[page]);i++){
   let best=-Infinity,slot
   for(let k=0;k<140;k++){
-   const x=pad+roll()*(W-2*pad),y=top+roll()*(bottom-top)
+   const x=insetX+pad+roll()*(W-2*(insetX+pad)),y=top+roll()*(bottom-top)
    const gap=Math.max(Math.abs(x-X)-halfWidth,Math.abs(y-Y)-halfHeight)
    const penalty=gap<0?Math.min(80,-gap)*.72:0
-   let score=Math.min(x+pad,W-x+pad,y-top+pad*2,bottom-y+pad*2)
+   let score=Math.min(x-insetX+pad,W-insetX-x+pad,y-top+pad*2,bottom-y+pad*2)
    for(const [a,b] of loosePositions)score=Math.min(score,len(x-a,y-b))
    for(const [a,b] of guide)score=Math.min(score,len(x-a,y-b)*.83)
    score-=penalty
@@ -653,9 +798,25 @@ function scatter(){
  }
 }
 function layout(){
- W=innerWidth;H=innerHeight;D=Math.min(2,devicePixelRatio||1)
+ const style=getComputedStyle(document.documentElement)
+ const px=name=>parseFloat(style.getPropertyValue('--edge-'+name))||0
+ insetX=Math.max(px('l'),px('r'))
+ insetTop=px('t');insetBottom=px('b')
+ const w=innerWidth,h=document.body.clientHeight
+ if(W&&((W>H)!==(w>h)||Math.abs(w-W)>20||Math.abs(h-H)>20)){
+  if(active)cancelAction()
+  point=hover=null;closeAmt=0;sparks=[]
+ }
+ W=w;H=h;D=Math.min(2,devicePixelRatio||1)
  S=Math.min(W/810,H/780);X=W*.5;Y=H*.426
  if(W/H<1.16){S=Math.min(W/665,H/850);Y=H*.42}
+ if(compact.matches){
+  const usable=H-insetTop-insetBottom
+  // Leave the full lower strip clear for the final action and the ending.
+  S=Math.min((W-2*insetX)/790,(usable-78)/540,usable/735)
+  Y=insetTop+(usable-40)/2
+ }
+ fitJournal()
  scatter()
  sky.width=Math.round(W*D);sky.height=Math.round(H*D)
  sky.style.width=W+'px';sky.style.height=H+'px';c.setTransform(D,0,0,D,0,0)
@@ -670,6 +831,7 @@ function stage(id){
  mode=id;document.body.dataset.mode=id
  for(const k of ['title','credits','memory','hud','end','replay'])$(k).hidden=k!==(id==='play'?'hud':id)
  point=hover=null;arrival=time
+ if(id==='memory')fitJournal()
  if(id==='end')finished=time
  if(id==='play')sync()
 }
@@ -728,12 +890,16 @@ $('again').onclick=()=>stage('replay')
 $('cancel').onclick=()=>stage('end')
 $('restart').onclick=()=>{delete done[page];reset();persist();stage('play')}
 document.addEventListener('pointerdown',e=>{if(!muted&&!$('mixer').contains(e.target)&&$('scoreAudio').paused)syncAudio()})
-document.addEventListener('visibilitychange',()=>syncAudio())
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden&&active)cancelAction()
+ last=0
+ syncAudio()
+})
 addEventListener('pagehide',persist)
 function target(i){let [x,y]=anchors[i];return [X+S*x,Y+S*y]}
 function position(s){
  if(s.at>=0)return target(s.at)
- if(s.xy)return [clamp(X+s.xy[0]*S,20,W-20),clamp(Y+s.xy[1]*S,Math.min(H*.18,105),H*.78)]
+ if(s.xy)return [clamp(X+s.xy[0]*S,insetX+20,W-insetX-20),clamp(Y+s.xy[1]*S,compact.matches?insetTop+68:Math.min(H*.18,105),Math.min(H*.78,H-insetBottom-57))]
  return loosePositions[s.i]
 }
 const count=()=>stars.filter(s=>s.at>=0).length
@@ -771,6 +937,7 @@ function closest(x,y){
 }
 function toArt(x,y){return [(x-X)/S,(y-Y)/S]}
 function track(e){
+ if(active&&active.id!==e.pointerId)return
  point=[e.clientX,e.clientY]
  hover=!active?nearest(...point):null
  if(!active||e.pointerId!==active.id)return
@@ -782,15 +949,16 @@ function track(e){
 sky.onpointermove=e=>{if(mode==='play')track(e)}
 sky.onpointerleave=()=>{if(!active)point=hover=null}
 sky.onpointerdown=e=>{
- if(mode!=='play'||e.button||active)return
+ if(mode!=='play'||e.button||active||!e.isPrimary)return
  track(e)
  if(!hover){message('Catch one of the large, glowing stars.',2);return}
  sky.setPointerCapture(e.pointerId)
  active={id:e.pointerId,s:hover,from:point};snap=closest(...point);hover=null;sound(440,.33,.04,700);message()
 }
 function cancelAction(){active=null;snap=-1;hover=point=null;sync()}
-sky.onpointercancel=cancelAction
-sky.onlostpointercapture=()=>{if(active)cancelAction()}
+sky.onpointercancel=sky.onlostpointercapture=e=>{
+ if(active?.id===e.pointerId)cancelAction()
+}
 sky.onpointerup=e=>{
  if(!active||active.id!==e.pointerId)return
  track(e);let {s,from}=active
@@ -803,7 +971,7 @@ sky.onpointerup=e=>{
  else if(i>=0){
  s.at=i;s.xy=null
  if(before.at!==i){placed();burst(...target(i),colors[s.type],20);sound(740+count()*440/anchors.length,.95,.055,820+count()*440/anchors.length)}
- }else if(len(point[0]-from[0],point[1]-from[1])>6&&point[1]>H*.09&&point[1]<H*.80&&point[0]>18&&point[0]<W-18&&(!nearest(...point)||nearest(...point)===s)){
+ }else if(len(point[0]-from[0],point[1]-from[1])>6&&point[1]>(compact.matches?insetTop+68:H*.09)&&point[1]<Math.min(H*.80,H-insetBottom-57)&&point[0]>insetX+18&&point[0]<W-insetX-18&&(!nearest(...point)||nearest(...point)===s)){
  s.at=-1;s.xy=toArt(...point);placed();sound(565,.48,.04)
  }else message()
  }
@@ -868,7 +1036,9 @@ const nebula=(()=>{
    }
   }
  }
- const w=640,h=368,cloud=document.createElement('canvas')
+// On small displays, sample the same moving clouds on a lighter grid.
+ const mobile=matchMedia('(pointer:coarse)').matches
+ const w=mobile?400:640,h=mobile?230:368,cloud=document.createElement('canvas')
  cloud.width=w;cloud.height=h
  const ctx=cloud.getContext('2d'),buffer=ctx.createImageData(w,h),data=buffer.data
  const bands=[]
@@ -877,7 +1047,7 @@ const nebula=(()=>{
   if(Math.abs(r)>.46)continue
   const a=Math.min(1,Math.abs(u-.5)*2.85),b=clamp((u-.07)*8+(1-v)*3,0,1)
   const fade=(.44+.56*a)*b*clamp((1.48-u-v)*4.4,0,1)*clamp((.46-Math.abs(r))*11,0,1)
-  bands.push(4*(j*w+i),i,j,r,fade)
+  bands.push(4*(j*w+i),u*640,v*368,r,fade)
  }
  const pixels=Float32Array.from(bands)
  function sample(x,y){
@@ -1102,8 +1272,10 @@ function render(){
  }
 }
 function frame(ms){
- time=ms*.001
- let dt=Math.min(.06,time-last);last=time
+ if(resizing){resizing=false;layout()}
+ // Keep animation time continuous through phone lock, tab changes and rotation.
+ const dt=last?clamp((ms-last)/1000,0,.08):0
+ last=ms;time+=dt
  closeAmt+=((active?.s?1:0)-closeAmt)*(reduced?1:1-Math.exp(-dt*24))
  if(notice&&time>notice)message()
  render()
@@ -1115,7 +1287,14 @@ function frame(ms){
  requestAnimationFrame(frame)
 }
 if(legacy)upgradeDrawings()
-window.addEventListener('resize',layout);layout();stage("title");syncAudio(false);requestAnimationFrame(frame)
+// Resize before drawing, never after a frame when the canvas would go blank.
+let resizing=false
+function scheduleLayout(){resizing=true}
+window.addEventListener('resize',scheduleLayout)
+window.visualViewport?.addEventListener('resize',scheduleLayout)
+window.addEventListener('pageshow',scheduleLayout)
+document.fonts.addEventListener('loadingdone',fitJournal)
+layout();stage('title');syncAudio(false);requestAnimationFrame(frame)
 
 </script></body></html>
 
